@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahavir Shikshan Sansthan | Offline Coaching & Online Student Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display for Certificates -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- QRCode.js for Dynamic UPI QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 45%, #f0f9ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .font-certificate {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 146, 60, 0.25);
+        }
+        /* Clean A4 Score Card & Computer Certificate Printing Rules */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-active-doc, .print-active-doc * {
+                visibility: visible;
+            }
+            .print-active-doc {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+                border: 4px double #9a3412 !important;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-orange-200 selection:text-orange-950">
+
+    <!-- Top Spiritual & Quick Contact Ribbon -->
+    <div class="bg-gradient-to-r from-slate-900 via-orange-950 to-slate-900 text-amber-100 text-xs py-2 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-semibold">
+                <span class="text-amber-400">|| जय बजरंगबली ||</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span class="hidden sm:inline text-amber-200">Offline Classroom Coaching + Digital Student Portal</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/919285293998" target="_blank" class="hover:text-emerald-300 transition flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> 9285293998
+                </a>
+                <a href="tel:9111840452" class="hover:text-amber-300 transition flex items-center gap-1">
+                    <i class="fa-solid fa-phone text-amber-400"></i> 9111840452
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainTab('home')">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-600 to-amber-600 text-white flex items-center justify-center shadow-lg shadow-orange-200 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                        Mahavir Shikshan Sansthan
+                    </h1>
+                    <p class="text-xs font-semibold text-orange-700 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Offline Coaching Center • Online Registration &amp; Tests
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 bg-orange-50/90 p-1.5 rounded-2xl border border-orange-200">
+                <button onclick="switchMainTab('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow transition">
+                    <i class="fa-solid fa-school mr-1"></i> Home &amp; Fees
+                </button>
+                <button onclick="switchMainTab('register')" id="nav-register" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white transition">
+                    <i class="fa-solid fa-user-plus mr-1"></i> Student Registration
+                </button>
+                <button onclick="switchMainTab('student')" id="nav-student" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white transition">
+                    <i class="fa-solid fa-laptop-file mr-1"></i> Student Portal
+                </button>
+                <button onclick="switchMainTab('admin')" id="nav-admin" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white transition">
+                    <i class="fa-solid fa-user-shield mr-1"></i> Admin Panel
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- =========================================================
+             TAB 1: HOME, COURSES, FEE TABLE & FACULTY
+             ========================================================= -->
+        <section id="tab-home" class="space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-orange-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl border border-orange-500/30">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-amber-200 text-xs font-bold">
+                            <i class="fa-solid fa-chalkboard-user"></i> Admissions Open • Nursery to Class 12th &amp; 6-Month Computer Course
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                            Quality <span class="text-amber-400">Offline Classroom Coaching</span> Backed by a Modern Digital Student Portal
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                            At <strong>Mahavir Shikshan Sansthan</strong>, students receive personal offline classroom guidance along with online registration, exact subject-only fee payment, instant email admission confirmation, up to <strong>7 personalized online monthly tests</strong>, and official printable certificates.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchMainTab('register')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square"></i> Register Now Online
+                            </button>
+                            <button onclick="switchMainTab('student')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-signature"></i> Take Monthly Test / Score Card
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Highlights Box -->
+                    <div class="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 space-y-3 text-xs sm:text-sm">
+                        <h3 class="font-extrabold text-amber-300 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-star"></i> Institute Highlights
+                        </h3>
+                        <ul class="space-y-2.5 text-slate-100">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Offline Classes:</strong> Dedicated face-to-face classroom teaching at our center.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Pay Only for Selected Subjects:</strong> Zero extra registration charge; pay only for chosen subjects.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Monthly 7 Online Tests:</strong> Tailored to each student's registered Class &amp; Subjects.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Official Printable Certificates:</strong> 1-Year Annual Score Card &amp; 6-Month Computer Course Certificate.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject-Wise Monthly Fee Structure Table -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-orange-100 pb-4">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-orange-600"></i> Courses &amp; Subject-Wise Fee Structure
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            Students are charged <strong>strictly for the subjects/courses they select</strong> (unselected subjects = ₹0).
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> No Hidden / Extra Form Fee
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-orange-200">
+                    <table class="w-full text-left border-collapse bg-white text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-orange-600 to-amber-600 text-white">
+                                <th class="py-3.5 px-5 font-bold">Subject / Course Name</th>
+                                <th class="py-3.5 px-5 font-bold">Eligible Classes</th>
+                                <th class="py-3.5 px-5 font-bold">Mode &amp; Assessments</th>
+                                <th class="py-3.5 px-5 font-bold text-right">Fee Structure</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-orange-100">
+                            <tr class="hover:bg-orange-50/50 transition">
+                                <td class="py-4 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-flask"></i></span>
+                                    <span>Science</span>
+                                </td>
+                                <td class="py-4 px-5 text-slate-700 font-medium">Class 1st to 12th</td>
+                                <td class="py-4 px-5 text-slate-600">Offline Coaching + Online Monthly Tests</td>
+                                <td class="py-4 px-5 text-right font-extrabold text-orange-700 text-base">₹<span id="home-fee-science">450</span> <span class="text-xs font-normal text-slate-500">/ month</span></td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/50 transition">
+                                <td class="py-4 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+                                    <span>English</span>
+                                </td>
+                                <td class="py-4 px-5 text-slate-700 font-medium">Class 1st to 12th</td>
+                                <td class="py-4 px-5 text-slate-600">Offline Coaching + Online Monthly Tests</td>
+                                <td class="py-4 px-5 text-right font-extrabold text-orange-700 text-base">₹<span id="home-fee-english">450</span> <span class="text-xs font-normal text-slate-500">/ month</span></td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/50 transition">
+                                <td class="py-4 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                                    <span>Mathematics (Maths)</span>
+                                </td>
+                                <td class="py-4 px-5 text-slate-700 font-medium">Nursery to Class 8th</td>
+                                <td class="py-4 px-5 text-slate-600">Offline Coaching + Online Monthly Tests</td>
+                                <td class="py-4 px-5 text-right font-extrabold text-orange-700 text-base">₹<span id="home-fee-maths">500</span> <span class="text-xs font-normal text-slate-500">/ month</span></td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/50 transition">
+                                <td class="py-4 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center"><i class="fa-solid fa-desktop"></i></span>
+                                    <span>Computer (School Subject)</span>
+                                </td>
+                                <td class="py-4 px-5 text-slate-700 font-medium">Class 8th to 12th</td>
+                                <td class="py-4 px-5 text-slate-600">Offline Coaching + Online Monthly Tests</td>
+                                <td class="py-4 px-5 text-right font-extrabold text-orange-700 text-base">₹<span id="home-fee-computer">500</span> <span class="text-xs font-normal text-slate-500">/ month</span></td>
+                            </tr>
+                            <tr class="bg-amber-50/60 hover:bg-amber-100/50 transition">
+                                <td class="py-4 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-laptop-code"></i></span>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span>6-Month Special Computer Course (with Certificate)</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-300">
+                                                <i class="fa-solid fa-award mr-0.5"></i> Certificate Included
+                                            </span>
+                                        </div>
+                                        <span class="block text-[11px] font-semibold text-orange-700 mt-0.5">(Keval Computer Course • Official Printable Certificate Provided upon Completion)</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-5 text-slate-700 font-medium">6 Months Duration (Open to All)</td>
+                                <td class="py-4 px-5 text-slate-600">Offline Practical &amp; Theory + Online Tests + Certificate</td>
+                                <td class="py-4 px-5 text-right font-extrabold text-emerald-700 text-base">₹<span id="home-fee-comp6m">5,000</span> <span class="text-xs font-semibold text-slate-500 block">(Total Fee + Certificate)</span></td>
+                            </tr>
+                        </tbody>
+                        <tbody id="custom-subject-home-rows" class="divide-y divide-orange-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Our Experienced Faculty & Staff -->
+            <div class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-users-rectangle text-orange-600"></i> Our Experienced Faculty &amp; Staff
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            Dedicated educators guiding students in offline classroom batches.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="public-teacher-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: STUDENT REGISTRATION, DOCUMENT UPLOAD & PAYMENT
+             ========================================================= -->
+        <section id="tab-register" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="border-b border-orange-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-file-signature text-orange-600"></i> Online Student Registration Form
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Fill out student details, upload Student Photo &amp; Aadhaar Card Photo, select desired subjects, and complete fee payment via Online UPI QR or Offline Cash at Center.
+                    </p>
+                </div>
+
+                <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left Column: Student Info, Class & Subject Selection, Document Uploads -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Student's Full Name *</label>
+                                <input type="text" id="reg-name" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Select Class / Program *</label>
+                                <select id="reg-class" required onchange="handleClassChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm bg-white font-semibold">
+                                    <option value="">-- Choose Class or Course --</option>
+                                    <option value="Nursery">Nursery</option>
+                                    <option value="Class 1st">Class 1st</option>
+                                    <option value="Class 2nd">Class 2nd</option>
+                                    <option value="Class 3rd">Class 3rd</option>
+                                    <option value="Class 4th">Class 4th</option>
+                                    <option value="Class 5th">Class 5th</option>
+                                    <option value="Class 6th">Class 6th</option>
+                                    <option value="Class 7th">Class 7th</option>
+                                    <option value="Class 8th">Class 8th</option>
+                                    <option value="Class 9th">Class 9th</option>
+                                    <option value="Class 10th">Class 10th</option>
+                                    <option value="Class 11th">Class 11th</option>
+                                    <option value="Class 12th">Class 12th</option>
+                                    <option value="Only Computer Course (6 Months)">Only Computer Course (6 Months Special)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Father's Name *</label>
+                                <input type="text" id="reg-father" required placeholder="e.g., Rajesh Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Mother's Name *</label>
+                                <input type="text" id="reg-mother" required placeholder="e.g., Sunita Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                                <input type="tel" id="reg-mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Student's Email ID * <span class="text-[11px] font-normal text-orange-700">(For Admission Confirmation)</span></label>
+                                <input type="email" id="reg-email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Student's Full Address *</label>
+                            <textarea id="reg-address" required rows="2" placeholder="Village/Mohalla, Post, Near Landmark, District & Pincode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"></textarea>
+                        </div>
+
+                        <!-- Subject / Course Selection Box -->
+                        <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-xs sm:text-sm font-extrabold text-slate-900">
+                                    <i class="fa-solid fa-check-double text-orange-600 mr-1"></i> Select Subjects / Courses *
+                                </label>
+                                <span id="class-eligibility-hint" class="text-[11px] font-semibold text-orange-800">
+                                    Select a class first to view eligible subjects
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Science: Class 1st to 12th -->
+                                <label id="subject-science-label" class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-orange-400 cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="subject-science-checkbox" name="subjects" value="Science" data-fee="450" data-billing="Monthly" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600 rounded">
+                                        <div>
+                                            <span class="font-bold text-slate-800 text-sm block">Science</span>
+                                            <span class="text-[11px] text-slate-500">Class 1st to 12th</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-extrabold text-orange-700 text-sm">₹<span id="reg-label-science">450</span>/mo</span>
+                                </label>
+
+                                <!-- English: Class 1st to 12th -->
+                                <label id="subject-english-label" class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-orange-400 cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="subject-english-checkbox" name="subjects" value="English" data-fee="450" data-billing="Monthly" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600 rounded">
+                                        <div>
+                                            <span class="font-bold text-slate-800 text-sm block">English</span>
+                                            <span class="text-[11px] text-slate-500">Class 1st to 12th</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-extrabold text-orange-700 text-sm">₹<span id="reg-label-english">450</span>/mo</span>
+                                </label>
+
+                                <!-- Maths: Nursery to Class 8th -->
+                                <label id="subject-maths-label" class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-orange-400 cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="subject-maths-checkbox" name="subjects" value="Maths" data-fee="500" data-billing="Monthly" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600 rounded">
+                                        <div>
+                                            <span class="font-bold text-slate-800 text-sm block">Maths</span>
+                                            <span class="text-[11px] text-slate-500">Nursery to Class 8th</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-extrabold text-orange-700 text-sm">₹<span id="reg-label-maths">500</span>/mo</span>
+                                </label>
+
+                                <!-- Computer School Subject: Class 8th to 12th -->
+                                <label id="subject-computer-label" class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-orange-400 cursor-pointer transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="subject-computer-checkbox" name="subjects" value="Computer" data-fee="500" data-billing="Monthly" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600 rounded">
+                                        <div>
+                                            <span class="font-bold text-slate-800 text-sm block">Computer (School)</span>
+                                            <span class="text-[11px] text-slate-500">Class 8th to 12th</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-extrabold text-orange-700 text-sm">₹<span id="reg-label-computer">500</span>/mo</span>
+                                </label>
+
+                                <!-- Dedicated 6-Month Special Computer Course (Total Fee + Certificate) -->
+                                <label id="subject-comp6m-label" class="sm:col-span-2 flex items-center justify-between p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-orange-300 hover:border-orange-500 cursor-pointer transition">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" id="subject-comp6m-checkbox" name="subjects" value="Computer Course (6 Months)" data-fee="5000" data-billing="6-Month Total + Certificate" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600 rounded">
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <span class="font-extrabold text-slate-900 text-sm">
+                                                    <i class="fa-solid fa-laptop-code text-orange-600 mr-1"></i> 6-Month Special Computer Course (Keval Computer Course)
+                                                </span>
+                                                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+                                                    <i class="fa-solid fa-certificate mr-0.5"></i> Certificate Included upon Completion
+                                                </span>
+                                            </div>
+                                            <span class="text-[11px] text-slate-600 block mt-0.5">6 Months Full Course + Official Printable Completion Certificate • Open Standalone or with School Classes</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0 ml-2">
+                                        <span class="font-extrabold text-emerald-700 text-sm block">₹<span id="reg-label-comp6m">5,000</span></span>
+                                        <span class="text-[10px] font-bold text-slate-500">Total Fee + Certificate</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="custom-subject-registration-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <!-- Student Photo & Aadhaar Card Photo Uploads -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-2xl border border-dashed border-orange-300 bg-white space-y-2">
+                                <label class="block text-xs font-bold text-slate-800">
+                                    <i class="fa-solid fa-camera text-orange-600 mr-1"></i> Upload Student Photo *
+                                </label>
+                                <input type="file" id="reg-photo" accept="image/*" required onchange="previewUploadedImage(event, 'student')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-100 file:text-orange-800 hover:file:bg-orange-200 cursor-pointer">
+                                <div id="preview-student-box" class="hidden pt-1 flex items-center gap-2.5">
+                                    <img id="preview-student-img" src="" alt="Student Preview" class="w-14 h-16 object-cover rounded-lg border border-orange-300">
+                                    <span class="text-[11px] font-semibold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Photo Ready</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl border border-dashed border-orange-300 bg-white space-y-2">
+                                <label class="block text-xs font-bold text-slate-800">
+                                    <i class="fa-solid fa-id-card text-orange-600 mr-1"></i> Upload Aadhaar Card Photo *
+                                </label>
+                                <input type="file" id="reg-aadhaar" accept="image/*" required onchange="previewUploadedImage(event, 'aadhaar')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-100 file:text-orange-800 hover:file:bg-orange-200 cursor-pointer">
+                                <div id="preview-aadhaar-box" class="hidden pt-1 flex items-center gap-2.5">
+                                    <img id="preview-aadhaar-img" src="" alt="Aadhaar Preview" class="w-20 h-14 object-cover rounded-lg border border-orange-300">
+                                    <span class="text-[11px] font-semibold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Aadhaar Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Exact Fee Calculator & Payment (UPI QR / Offline Cash) -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-slate-900 text-white p-6 shadow-xl space-y-5 sticky top-24">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                                <h3 class="font-extrabold text-base sm:text-lg text-amber-400">
+                                    <i class="fa-solid fa-receipt mr-1.5"></i> Fee Summary &amp; Payment
+                                </h3>
+                                <span class="text-[11px] bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300">Selected Subjects Only</span>
+                            </div>
+
+                            <!-- Selected Subjects Breakdown -->
+                            <div id="fee-breakdown-list" class="space-y-2 text-xs sm:text-sm min-h-[70px]">
+                                <p class="text-slate-400 italic">No subjects selected yet. Choose subjects on the left to calculate exact fee.</p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-700">
+                                <span class="font-bold text-slate-300 text-sm">Total Payable Amount:</span>
+                                <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400">₹<span id="total-fee-amount">0</span></span>
+                            </div>
+
+                            <!-- Payment Mode Selector -->
+                            <div class="space-y-2.5 pt-2">
+                                <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">Choose Payment Mode *</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" id="btn-mode-upi" onclick="setPaymentMode('Online UPI')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-orange-600 text-white border-2 border-orange-400 transition flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-qrcode"></i> Online UPI QR
+                                    </button>
+                                    <button type="button" id="btn-mode-cash" onclick="setPaymentMode('Offline Cash')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-money-bill-wave"></i> Offline Cash
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Online UPI QR Box -->
+                            <div id="upi-payment-box" class="bg-white text-slate-900 rounded-2xl p-4 text-center space-y-3">
+                                <div class="text-xs">
+                                    <span class="font-extrabold text-orange-800 block text-sm">Payee: Deepanshu Tiwari</span>
+                                    <span class="font-mono font-bold text-slate-600 select-all">UPI ID: 9399263316@axl</span>
+                                </div>
+                                <div id="dynamic-upi-qr" class="flex justify-center items-center p-2 bg-white rounded-xl border border-slate-200 mx-auto w-fit"></div>
+                                <p class="text-[11px] text-slate-600 font-medium">
+                                    Scan with PhonePe / GPay / Paytm to pay exact <strong>₹<span id="qr-amount-label">0</span></strong>
+                                </p>
+                                <div class="text-left">
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">UPI Transaction / UTR ID *</label>
+                                    <input type="text" id="reg-utr" placeholder="Enter 12-digit UPI Ref / UTR No." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:border-orange-500 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Offline Cash Box -->
+                            <div id="cash-payment-box" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-2xl p-4 space-y-2 text-xs text-amber-100">
+                                <p class="font-bold text-amber-300 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-building-columns"></i> Pay Offline Cash at Coaching Center
+                                </p>
+                                <p class="leading-relaxed">
+                                    Submit your registration online now and deposit <strong>₹<span id="cash-amount-label">0</span></strong> in cash at <strong>Mahavir Shikshan Sansthan, Bhatwa, Near Lalgaon (486117)</strong>. Admin will verify payment &amp; send your Email Confirmation.
+                                </p>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Complete Registration &amp; Send Email
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: STUDENT PORTAL (MONTHLY 7 TESTS & PRINTABLE DOCS)
+             ========================================================= -->
+        <section id="tab-student" class="hidden space-y-6">
+            <!-- Student Login Bar -->
+            <div class="glass-card rounded-3xl p-6 shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-user-graduate text-orange-600"></i> Student Academic Portal
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Enter your Registration ID to access your <strong>Monthly Online Tests (Max 7)</strong>, <strong>1-Year Printable Score Card</strong>, or <strong>6-Month Computer Certificate</strong>.
+                        </p>
+                    </div>
+                    <form onsubmit="handleStudentLogin(event)" class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="student-login-id" placeholder="e.g., MSS-2026-101" required class="px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 outline-none text-sm font-mono uppercase">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow transition">
+                            Access Dashboard
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quick Demo Account Switchers for Instant Testing -->
+                <div class="mt-4 pt-4 border-t border-orange-100 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-bold text-slate-600"><i class="fa-solid fa-flask-vial text-orange-500 mr-1"></i>Quick Demo Logins:</span>
+                    <button onclick="loadDemoStudent('MSS-2026-101')" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold transition">
+                        Demo 1: Aarav Sharma (Class 8th • 1-Year Score Card Unlocked)
+                    </button>
+                    <button onclick="loadDemoStudent('MSS-2026-103')" class="px-3 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 font-semibold transition">
+                        Demo 2: Priya Singh (6-Month Computer Certificate Unlocked)
+                    </button>
+                    <button onclick="loadDemoStudent('MSS-2026-102')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold transition">
+                        Demo 3: Riya Verma (Class 6th • 4 Months • Score Card Locked)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Student Dashboard (Hidden until logged in) -->
+            <div id="student-dashboard-content" class="hidden space-y-6">
+                <!-- Student Profile Header Card -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-l-4 border-l-orange-600">
+                    <div class="flex items-center gap-4">
+                        <img id="sp-photo" src="" alt="Student Photo" class="w-16 h-20 object-cover rounded-2xl border-2 border-orange-300 shadow-sm shrink-0">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="sp-name" class="text-lg sm:text-xl font-extrabold text-slate-900">Student Name</h3>
+                                <span id="sp-regid" class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">MSS-2026-101</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">
+                                Class/Program: <span id="sp-class" class="text-orange-700">Class 8th</span> | Subjects: <span id="sp-subjects" class="text-slate-900">Science, Maths</span>
+                            </p>
+                            <p class="text-xs text-slate-500">
+                                Joined: <span id="sp-joined">2025-04-01</span> | Fee: ₹<span id="sp-fee">950</span> (<span id="sp-paymode">Paid</span>)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tabs: Monthly 7 Tests vs Yearly Score Card vs Computer Certificate -->
+                    <div class="flex flex-wrap gap-2 bg-orange-100/70 p-1.5 rounded-2xl self-stretch md:self-center">
+                        <button onclick="switchStudentSubTab('tests')" id="sp-tab-tests" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow transition">
+                            <i class="fa-solid fa-file-circle-question mr-1"></i> Monthly Tests (Max 7)
+                        </button>
+                        <button onclick="switchStudentSubTab('scorecard')" id="sp-tab-scorecard" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition">
+                            <i class="fa-solid fa-file-invoice mr-1"></i> Yearly Score Card
+                        </button>
+                        <button onclick="switchStudentSubTab('compcert')" id="sp-tab-compcert" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition">
+                            <i class="fa-solid fa-award mr-1"></i> Computer Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-tab A: Personalized Monthly Online Tests (Max 7) -->
+                <div id="sp-section-tests" class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-900">
+                                Your Personalized Monthly Online Tests (<span id="sp-test-count">0</span> / 7 Tests)
+                            </h4>
+                            <p class="text-xs text-slate-600">
+                                Filtered strictly for your registered Class and Selected Subjects (Maximum 7 tests per month).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="sp-tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Sub-tab B: Yearly Score Card (Strictly for 1-Year Completed Students) -->
+                <div id="sp-section-scorecard" class="hidden space-y-6">
+                    <!-- Locked State (If student has NOT completed 1 full year / 12 months) -->
+                    <div id="scorecard-locked-box" class="hidden glass-card rounded-3xl p-8 text-center max-w-2xl mx-auto space-y-4 border-2 border-amber-300">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900">Yearly Score Card Locked (1-Year Study Required)</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            As per <strong>Mahavir Shikshan Sansthan</strong> academic rules, the official printable <strong>Yearly Score Card</strong> is generated and unlocked <strong>ONLY for students who complete 1 full year (12 months)</strong> at the institute.
+                        </p>
+                        <p class="text-xs font-semibold text-orange-800 bg-orange-50 px-4 py-2 rounded-xl inline-block">
+                            Once you complete 12 months, Admin (Educational Manager) will verify &amp; unlock your Score Card here.
+                        </p>
+                    </div>
+
+                    <!-- Unlocked Printable Score Card (For 1-Year Completed Students) -->
+                    <div id="scorecard-unlocked-box" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm no-print">
+                            <div class="flex items-center gap-2 text-emerald-800 text-sm font-bold">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
+                                <span>1-Year Study Verified! Your Official Yearly Score Card is ready to print.</span>
+                            </div>
+                            <button onclick="printOfficialDocument('printable-scorecard')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-print"></i> Print / Save PDF Score Card
+                            </button>
+                        </div>
+
+                        <!-- Official Printable Marksheet Layout -->
+                        <div id="printable-scorecard" class="print-active-doc bg-white rounded-2xl p-6 sm:p-10 border-4 border-double border-orange-800 shadow-xl max-w-4xl mx-auto relative">
+                            <div class="text-center border-b-2 border-orange-800 pb-4 mb-6">
+                                <p class="text-xs font-bold uppercase tracking-widest text-orange-700">|| जय बजरंगबली ||</p>
+                                <h2 class="font-certificate text-2xl sm:text-4xl font-extrabold text-orange-900 mt-1">
+                                    MAHAVIR SHIKSHAN SANSTHAN
+                                </h2>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
+                                    Bhatwa, Near Lalgaon, Pincode: 486117 | Contact: 9285293998, 9111840452
+                                </p>
+                                <div class="inline-block mt-3 px-5 py-1 rounded-full bg-orange-900 text-amber-100 text-xs font-bold tracking-wider uppercase">
+                                    Annual Academic Score Card (1-Year Progress Report)
+                                </div>
+                            </div>
+
+                            <!-- Student Metadata & Photo -->
+                            <div class="flex flex-col sm:flex-row justify-between gap-4 bg-orange-50/60 p-4 rounded-xl border border-orange-200 mb-6 text-xs sm:text-sm">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 flex-grow">
+                                    <p><span class="text-slate-500 font-semibold">Registration ID:</span> <strong id="sc-regid" class="text-orange-900">MSS-2026-101</strong></p>
+                                    <p><span class="text-slate-500 font-semibold">Class / Program:</span> <strong id="sc-class">Class 8th</strong></p>
+                                    <p><span class="text-slate-500 font-semibold">Student Name:</span> <strong id="sc-name">Aarav Sharma</strong></p>
+                                    <p><span class="text-slate-500 font-semibold">Session / Joined:</span> <strong id="sc-joined">2025-04-01</strong></p>
+                                    <p><span class="text-slate-500 font-semibold">Father's Name:</span> <strong id="sc-father">Rajesh Sharma</strong></p>
+                                    <p><span class="text-slate-500 font-semibold">Mother's Name:</span> <strong id="sc-mother">Sunita Sharma</strong></p>
+                                </div>
+                                <img id="sc-photo" src="" alt="Student Photo" class="w-24 h-28 object-cover rounded-xl border-2 border-orange-800 shrink-0 self-center">
+                            </div>
+
+                            <!-- Subject-Wise Marks Table -->
+                            <table class="w-full text-left border-collapse border border-slate-400 text-xs sm:text-sm mb-6">
+                                <thead>
+                                    <tr class="bg-orange-900 text-white">
+                                        <th class="border border-slate-400 py-2.5 px-4">S.No.</th>
+                                        <th class="border border-slate-400 py-2.5 px-4">Subject Name</th>
+                                        <th class="border border-slate-400 py-2.5 px-4 text-center">Max Marks</th>
+                                        <th class="border border-slate-400 py-2.5 px-4 text-center">Marks Obtained</th>
+                                        <th class="border border-slate-400 py-2.5 px-4 text-center">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sc-marks-tbody"></tbody>
+                                <tfoot>
+                                    <tr class="bg-amber-50 font-extrabold text-slate-900">
+                                        <td colspan="2" class="border border-slate-400 py-2.5 px-4 text-right">Grand Total &amp; Overall Percentage:</td>
+                                        <td id="sc-total-max" class="border border-slate-400 py-2.5 px-4 text-center">300</td>
+                                        <td id="sc-total-obt" class="border border-slate-400 py-2.5 px-4 text-center text-orange-900">265</td>
+                                        <td id="sc-overall-pct" class="border border-slate-400 py-2.5 px-4 text-center text-emerald-700">88.3% (A)</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <!-- Footer Signatures & Official Seal -->
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-end pt-6 mt-4 border-t border-slate-300 gap-6 text-xs">
+                                <div>
+                                    <p class="font-bold text-slate-700">Result Status: <span class="text-emerald-700 uppercase">PASSED (1-Year Course Completed)</span></p>
+                                    <p class="text-slate-500 mt-1">Issued by: Mahavir Shikshan Sansthan, Bhatwa, Near Lalgaon (486117)</p>
+                                </div>
+                                <div class="w-20 h-20 rounded-full border-2 border-dashed border-orange-800 flex flex-col items-center justify-center text-center p-1 text-[9px] font-extrabold text-orange-900">
+                                    <span>MAHAVIR</span>
+                                    <span>SHIKSHAN</span>
+                                    <span>SANSTHAN</span>
+                                    <span class="text-[7px]">SEAL • 486117</span>
+                                </div>
+                                <div class="text-center">
+                                    <p class="font-certificate font-bold text-orange-900 text-sm italic">Deepanshu Tiwari</p>
+                                    <div class="w-44 border-t border-slate-800 mt-1 pt-1 font-bold text-slate-800">
+                                        Educational Manager (Admin)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-tab C: 6-Month Computer Course Completion Certificate -->
+                <div id="sp-section-compcert" class="hidden space-y-6">
+                    <!-- Locked State -->
+                    <div id="compcert-locked-box" class="hidden glass-card rounded-3xl p-8 text-center max-w-2xl mx-auto space-y-4 border-2 border-amber-300">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900">6-Month Computer Course Certificate In Progress</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            You are enrolled in the <strong>6-Month Special Computer Course (₹5,000)</strong> at <strong>Mahavir Shikshan Sansthan</strong>. Once you complete the 6-month training and Admin verifies completion, your official printable Computer Course Certificate will unlock here.
+                        </p>
+                    </div>
+
+                    <!-- Unlocked Printable 6-Month Computer Course Certificate -->
+                    <div id="compcert-unlocked-box" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm no-print">
+                            <div class="flex items-center gap-2 text-emerald-800 text-sm font-bold">
+                                <i class="fa-solid fa-award text-lg"></i>
+                                <span>6-Month Computer Course Completed! Your Official Certificate is ready to print.</span>
+                            </div>
+                            <button onclick="printOfficialDocument('printable-compcert')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-print"></i> Print / Save PDF Certificate
+                            </button>
+                        </div>
+
+                        <!-- Official Printable Computer Certificate Layout -->
+                        <div id="printable-compcert" class="bg-white rounded-2xl p-6 sm:p-10 border-4 border-double border-orange-800 shadow-xl max-w-4xl mx-auto relative">
+                            <div class="text-center border-b-2 border-orange-800 pb-4 mb-6">
+                                <p class="text-xs font-bold uppercase tracking-widest text-orange-700">|| जय बजरंगबली ||</p>
+                                <h2 class="font-certificate text-2xl sm:text-4xl font-extrabold text-orange-900 mt-1">
+                                    MAHAVIR SHIKSHAN SANSTHAN
+                                </h2>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
+                                    Bhatwa, Near Lalgaon, Pincode: 486117 | Contact: 9285293998, 9111840452
+                                </p>
+                                <div class="inline-block mt-3 px-6 py-1.5 rounded-full bg-orange-900 text-amber-100 text-xs sm:text-sm font-bold tracking-wider uppercase">
+                                    Certificate of Computer Course Completion
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 my-6 px-2">
+                                <div class="space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed flex-grow">
+                                    <p>This is to proudly certify that</p>
+                                    <p class="text-xl sm:text-2xl font-certificate font-extrabold text-orange-900 border-b border-dashed border-orange-300 pb-1">
+                                        <span id="cc-name">Student Name</span>
+                                    </p>
+                                    <p>
+                                        Son / Daughter of Sri <strong id="cc-father" class="text-slate-900">Father Name</strong> &amp; Smt. <strong id="cc-mother" class="text-slate-900">Mother Name</strong>, bearing Registration ID <strong id="cc-regid" class="text-orange-800">MSS-2026-103</strong>, has successfully completed the
+                                        <strong class="text-slate-900">6-Month Special Computer Course</strong> (Theory &amp; Practical Training) at <strong>Mahavir Shikshan Sansthan</strong>.
+                                    </p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm">
+                                        <div class="bg-orange-50 p-2.5 rounded-xl border border-orange-200">
+                                            <span class="text-slate-500 block text-xs">Course Duration</span>
+                                            <strong class="text-slate-900">6 Months Full Course</strong>
+                                        </div>
+                                        <div class="bg-orange-50 p-2.5 rounded-xl border border-orange-200">
+                                            <span class="text-slate-500 block text-xs">Performance / Grade</span>
+                                            <strong id="cc-grade" class="text-emerald-700">94% — A+ (Distinction)</strong>
+                                        </div>
+                                        <div class="bg-orange-50 p-2.5 rounded-xl border border-orange-200">
+                                            <span class="text-slate-500 block text-xs">Enrollment Date</span>
+                                            <strong id="cc-joined" class="text-slate-900">2026-01-15</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="shrink-0 flex flex-col items-center">
+                                    <img id="cc-photo" src="" alt="Student Photo" class="w-28 h-32 object-cover rounded-xl border-2 border-orange-800 shadow-md">
+                                    <span class="text-[11px] font-bold text-slate-600 mt-1.5">Candidate Photo</span>
+                                </div>
+                            </div>
+
+                            <!-- Institute Seal & Instructor Signature -->
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-end pt-8 mt-6 border-t border-slate-300 gap-6 text-xs">
+                                <div class="text-center sm:text-left">
+                                    <div class="w-24 h-24 rounded-full border-2 border-dashed border-orange-800 flex flex-col items-center justify-center text-center p-2 text-[10px] font-extrabold text-orange-900 mx-auto sm:mx-0">
+                                        <span>MAHAVIR</span>
+                                        <span>SHIKSHAN</span>
+                                        <span>SANSTHAN</span>
+                                        <span class="text-[8px] font-semibold">486117 • SEAL</span>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="font-certificate font-bold text-orange-900 text-base italic">Deepanshu Tiwari</p>
+                                    <div class="w-52 border-t border-slate-800 mt-1 pt-1 font-bold text-slate-800">
+                                        Computer Instructor &amp; Educational Manager
+                                    </div>
+                                    <p class="text-[10px] text-slate-500">BCA (Allahabad State Univ.) | Cyber Security Analyst (TATA Forage)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: ADMIN PANEL (EDUCATIONAL MANAGER — PIN: 1234)
+             ========================================================= -->
+        <section id="tab-admin" class="hidden space-y-6">
+            <!-- Admin PIN Lock Screen -->
+            <div id="admin-lock-box" class="glass-card rounded-3xl p-8 max-w-md mx-auto text-center space-y-4 shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-3xl mx-auto shadow">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900">Educational Manager (Admin) Login</h2>
+                <p class="text-xs text-slate-600">
+                    Manage student registrations, verify documents &amp; fees, send email confirmations, unlock 1-Year Score Cards / Computer Certificates, and publish monthly tests.
+                </p>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                    <input type="email" id="admin-email-input" placeholder="Enter Admin Email ID" autocomplete="username" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:border-orange-500 outline-none">
+                    <input type="password" id="admin-password-input" placeholder="Enter Admin Password" autocomplete="current-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:border-orange-500 outline-none">
+                    <button id="admin-login-button" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-sm shadow transition">
+                        Login to Admin Dashboard
+                    </button>
+                    <p id="admin-login-error" class="hidden text-xs text-red-600" role="alert"></p>
+                </form>
+                <p class="text-[11px] text-slate-500">Only the email and password registered by you in Firebase Authentication can open this panel.</p>
+            </div>
+
+            <!-- Unlocked Admin Dashboard -->
+            <div id="admin-dashboard-box" class="hidden space-y-6">
+                <div class="glass-card rounded-3xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high text-orange-600"></i> Educational Manager Control Panel
+                        </h2>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            Logged in as <strong>Mr. Deepanshu Tiwari</strong> • Mahavir Shikshan Sansthan
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow transition">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                        </button>
+                        <button onclick="switchAdminSubTab('students')" id="adm-btn-students" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow transition">
+                            <i class="fa-solid fa-users mr-1"></i> Registered Students (<span id="adm-student-count">0</span>)
+                        </button>
+                        <button onclick="switchAdminSubTab('fees')" id="adm-btn-fees" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-100 text-slate-800 hover:bg-orange-200 transition">
+                            <i class="fa-solid fa-indian-rupee-sign mr-1"></i> Edit Course &amp; Subject Fees
+                        </button>
+                        <button onclick="switchAdminSubTab('manage')" id="adm-btn-manage" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-100 text-slate-800 hover:bg-orange-200 transition">
+                            <i class="fa-solid fa-chalkboard-user mr-1"></i> Manage Teachers &amp; Subjects
+                        </button>
+                        <button onclick="switchAdminSubTab('tests')" id="adm-btn-tests" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-100 text-slate-800 hover:bg-orange-200 transition">
+                            <i class="fa-solid fa-file-circle-plus mr-1"></i> Manage Monthly Tests (<span id="adm-test-count">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Sub-tab 1: Registered Students Management -->
+                <div id="adm-section-students" class="glass-card rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+                    <div class="overflow-x-auto rounded-2xl border border-orange-200">
+                        <table class="w-full text-left border-collapse bg-white text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-800 text-white text-xs uppercase">
+                                    <th class="py-3 px-4">Student &amp; Docs</th>
+                                    <th class="py-3 px-4">Class &amp; Subjects</th>
+                                    <th class="py-3 px-4">Contact &amp; Address</th>
+                                    <th class="py-3 px-4">Fee &amp; Mode</th>
+                                    <th class="py-3 px-4">Score Card / Cert Status</th>
+                                    <th class="py-3 px-4 text-right">Admin Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-students-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin Sub-tab 2: Edit Course & Subject Fees -->
+                <div id="adm-section-fees" class="hidden glass-card rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-orange-100 pb-4">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-orange-600"></i> Edit Course &amp; Subject Fees
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                Update any subject or course fee below. Changes immediately update the Home Fee Table, Registration Form, Fee Calculator, and Dynamic UPI QR Code.
+                            </p>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start">
+                            <i class="fa-solid fa-bolt mr-1"></i> Live Portal Sync
+                        </span>
+                    </div>
+
+                    <form onsubmit="handleAdminSaveFees(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <!-- Science Fee Input -->
+                            <div class="p-4 rounded-2xl bg-white border border-orange-200 space-y-2 shadow-sm">
+                                <label class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-flask text-emerald-600 mr-1"></i> Science (Monthly Fee)
+                                </label>
+                                <p class="text-[11px] text-slate-500">Applicable for Class 1st to 12th</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-2.5 font-extrabold text-slate-500">₹</span>
+                                    <input type="number" id="adm-input-fee-science" min="0" required class="w-full pl-8 pr-4 py-2 rounded-xl border border-slate-300 focus:border-orange-500 outline-none font-extrabold text-slate-900 text-base">
+                                </div>
+                            </div>
+
+                            <!-- English Fee Input -->
+                            <div class="p-4 rounded-2xl bg-white border border-orange-200 space-y-2 shadow-sm">
+                                <label class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-book-open text-blue-600 mr-1"></i> English (Monthly Fee)
+                                </label>
+                                <p class="text-[11px] text-slate-500">Applicable for Class 1st to 12th</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-2.5 font-extrabold text-slate-500">₹</span>
+                                    <input type="number" id="adm-input-fee-english" min="0" required class="w-full pl-8 pr-4 py-2 rounded-xl border border-slate-300 focus:border-orange-500 outline-none font-extrabold text-slate-900 text-base">
+                                </div>
+                            </div>
+
+                            <!-- Maths Fee Input -->
+                            <div class="p-4 rounded-2xl bg-white border border-orange-200 space-y-2 shadow-sm">
+                                <label class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-calculator text-purple-600 mr-1"></i> Maths (Monthly Fee)
+                                </label>
+                                <p class="text-[11px] text-slate-500">Applicable for Nursery to Class 8th</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-2.5 font-extrabold text-slate-500">₹</span>
+                                    <input type="number" id="adm-input-fee-maths" min="0" required class="w-full pl-8 pr-4 py-2 rounded-xl border border-slate-300 focus:border-orange-500 outline-none font-extrabold text-slate-900 text-base">
+                                </div>
+                            </div>
+
+                            <!-- Computer School Fee Input -->
+                            <div class="p-4 rounded-2xl bg-white border border-orange-200 space-y-2 shadow-sm">
+                                <label class="block text-xs font-extrabold text-slate-800">
+                                    <i class="fa-solid fa-desktop text-sky-600 mr-1"></i> Computer School (Monthly Fee)
+                                </label>
+                                <p class="text-[11px] text-slate-500">Applicable for Class 8th to 12th</p>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-2.5 font-extrabold text-slate-500">₹</span>
+                                    <input type="number" id="adm-input-fee-computer" min="0" required class="w-full pl-8 pr-4 py-2 rounded-xl border border-slate-300 focus:border-orange-500 outline-none font-extrabold text-slate-900 text-base">
+                                </div>
+                            </div>
+
+                            <!-- 6-Month Special Computer Course Fee Input -->
+                            <div class="md:col-span-2 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-orange-300 space-y-2 shadow-sm">
+                                <label class="block text-xs font-extrabold text-slate-900">
+                                    <i class="fa-solid fa-laptop-code text-orange-600 mr-1"></i> 6-Month Special Computer Course with Certificate (Total Fee)
+                                </label>
+                                <p class="text-[11px] text-slate-600">Standalone 6-Month Course Total Fee (Includes Official Printable Certificate)</p>
+                                <div class="relative max-w-xs">
+                                    <span class="absolute left-3.5 top-2.5 font-extrabold text-emerald-700">₹</span>
+                                    <input type="number" id="adm-input-fee-comp6m" min="0" required class="w-full pl-8 pr-4 py-2 rounded-xl border border-orange-400 bg-white focus:border-orange-600 outline-none font-extrabold text-emerald-800 text-base">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-orange-100">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Updated Fees
+                            </button>
+                            <button type="button" onclick="handleAdminResetFees()" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i> Reset to Default Fees
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin Sub-tab: Teachers and custom subjects -->
+                <div id="adm-section-manage" class="hidden glass-card rounded-3xl p-5 sm:p-6 shadow-md space-y-8">
+                    <section class="space-y-4">
+                        <div><h3 class="text-xl font-extrabold text-slate-900">Manage Teachers &amp; Staff</h3><p class="text-xs text-slate-600">Admin can add, edit and delete teacher details and qualifications. Changes appear on the Home page.</p></div>
+                        <form id="teacher-editor-form" onsubmit="saveTeacherFromForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 bg-orange-50 rounded-2xl border border-orange-200">
+                            <input type="hidden" id="teacher-edit-id">
+                            <input id="teacher-name" required placeholder="Teacher full name" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <input id="teacher-role" required placeholder="Role / Subjects taught" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <textarea id="teacher-qualification" required rows="2" placeholder="Qualifications (e.g. B.Sc. from ... )" class="px-3 py-2 rounded-xl border border-slate-300 text-sm md:col-span-2"></textarea>
+                            <input id="teacher-experience" placeholder="Experience / Specialization" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <input id="teacher-contact" placeholder="Contact number (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <div class="md:col-span-2 flex gap-2"><button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Save Teacher</button><button type="button" onclick="resetTeacherForm()" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">Clear</button></div>
+                        </form>
+                        <div id="admin-teacher-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </section>
+                    <hr class="border-orange-100">
+                    <section class="space-y-4">
+                        <div><h3 class="text-xl font-extrabold text-slate-900">Add / Delete Subjects</h3><p class="text-xs text-slate-600">New subjects become available in student registration and are saved with their monthly fee. Existing fixed subjects remain unchanged.</p></div>
+                        <form onsubmit="addCustomSubject(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-orange-50 rounded-2xl border border-orange-200">
+                            <input id="new-subject-name" required placeholder="New subject name" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <input id="new-subject-fee" type="number" min="0" required placeholder="Monthly fee (₹)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm"><i class="fa-solid fa-plus mr-1"></i>Add Subject</button>
+                        </form>
+                        <div id="admin-custom-subject-list" class="space-y-2"></div>
+                    </section>
+                </div>
+
+                <!-- Admin Sub-tab 3: Add & Manage Class/Subject Monthly Tests (Max 7 per Stream) -->
+                <div id="adm-section-tests" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Add New Test Form -->
+                    <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-md space-y-4 h-fit">
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-orange-600"></i> Publish New Online Test
+                        </h3>
+                        <p class="text-xs text-slate-600">
+                            System enforces a strict limit of <strong>maximum 7 monthly tests</strong> per Class &amp; Subject combination.
+                        </p>
+                        <form onsubmit="handleAdminAddTest(event)" class="space-y-3 text-xs sm:text-sm">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Target Class / Course *</label>
+                                <select id="adm-test-class" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="Nursery">Nursery</option>
+                                    <option value="Class 1st">Class 1st</option>
+                                    <option value="Class 2nd">Class 2nd</option>
+                                    <option value="Class 3rd">Class 3rd</option>
+                                    <option value="Class 4th">Class 4th</option>
+                                    <option value="Class 5th">Class 5th</option>
+                                    <option value="Class 6th">Class 6th</option>
+                                    <option value="Class 7th">Class 7th</option>
+                                    <option value="Class 8th" selected>Class 8th</option>
+                                    <option value="Class 9th">Class 9th</option>
+                                    <option value="Class 10th">Class 10th</option>
+                                    <option value="Class 11th">Class 11th</option>
+                                    <option value="Class 12th">Class 12th</option>
+                                    <option value="Only Computer Course (6 Months)">Only Computer Course (6 Months)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Subject *</label>
+                                <select id="adm-test-subject" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="Science">Science</option>
+                                    <option value="English">English</option>
+                                    <option value="Maths">Maths</option>
+                                    <option value="Computer">Computer (School)</option>
+                                    <option value="Computer Course (6 Months)">Computer Course (6 Months)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Test Title *</label>
+                                <input type="text" id="adm-test-title" required placeholder="e.g., Monthly Test #3: Force & Pressure" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 space-y-2">
+                                <label class="block text-xs font-bold text-orange-900">Sample Question 1 *</label>
+                                <input type="text" id="adm-test-q1" required placeholder="Enter question text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="adm-test-opt0" required placeholder="Option A" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                    <input type="text" id="adm-test-opt1" required placeholder="Option B" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                    <input type="text" id="adm-test-opt2" required placeholder="Option C" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                    <input type="text" id="adm-test-opt3" required placeholder="Option D" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <select id="adm-test-ans" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                                    <option value="0">Correct Answer: Option A</option>
+                                    <option value="1">Correct Answer: Option B</option>
+                                    <option value="2">Correct Answer: Option C</option>
+                                    <option value="3">Correct Answer: Option D</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow transition">
+                                Publish Monthly Test
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Published Tests List -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 shadow-md space-y-4">
+                        <h3 class="text-lg font-extrabold text-slate-900">Active Monthly Tests Directory</h3>
+                        <div id="adm-tests-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         BOTTOM FOOTER (AT THE VERY BOTTOM OF THE PORTAL)
+         ========================================================= -->
+    <footer class="bg-slate-950 text-slate-300 border-t-4 border-orange-600 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+            <div>
+                <h4 class="text-white font-extrabold text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-amber-400"></i> Mahavir Shikshan Sansthan
+                </h4>
+                <p class="text-slate-400 mt-2 leading-relaxed">
+                    Dedicated Offline Classroom Coaching &amp; Digital Student Portal for Nursery to Class 12th &amp; 6-Month Certified Computer Training.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h5 class="text-amber-400 font-bold uppercase tracking-wider text-xs">Contact &amp; Query Helpline</h5>
+                <p class="flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                    <span><strong>WhatsApp Contact:</strong>
+                        <a href="https://wa.me/919285293998" target="_blank" class="text-emerald-300 hover:underline font-bold">9285293998</a>,
+                        <a href="https://wa.me/919111840452" target="_blank" class="text-emerald-300 hover:underline font-bold">9111840452</a>
+                    </span>
+                </p>
+                <p class="flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-amber-400"></i>
+                    <span><strong>For Any Queries:</strong>
+                        <a href="tel:9285293998" class="text-white hover:text-amber-300 font-bold">9285293998</a>
+                    </span>
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h5 class="text-amber-400 font-bold uppercase tracking-wider text-xs">Coaching Institute Address</h5>
+                <p class="flex items-start gap-2.5 text-white font-semibold leading-relaxed">
+                    <i class="fa-solid fa-location-dot text-orange-500 mt-1 text-base"></i>
+                    <span>Bhatwa, Near Lalgaon, Pincode: 486117</span>
+                </p>
+            </div>
+        </div>
+        <div class="bg-black/40 py-3 px-4 text-center text-[11px] text-slate-400 border-t border-slate-800">
+            © 2026 Mahavir Shikshan Sansthan • Managed by Educational Manager (Admin) • Bhatwa, Near Lalgaon (486117)
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODALS: EMAIL CONFIRMATION, DOCUMENT VIEWER, QUIZ & MARKS
+         ========================================================= -->
+    <!-- 1. Admission Confirmation Email Modal -->
+    <div id="email-confirmation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-emerald-500 space-y-4">
+            <div class="flex items-center gap-3 text-emerald-700">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Registration &amp; Email Confirmation Sent!</h3>
+                    <p class="text-xs text-slate-600">Dispatched to: <strong id="modal-email-to" class="text-emerald-700">student@example.com</strong></p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
+                <p class="font-bold text-slate-900 text-sm">Subject: Admission Confirmation — Mahavir Shikshan Sansthan</p>
+                <p>Dear <strong id="modal-student-name">Student</strong>,</p>
+                <p>Your registration at <strong>Mahavir Shikshan Sansthan</strong> (Bhatwa, Near Lalgaon, 486117) is confirmed!</p>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+                    <p><strong>Registration ID:</strong> <span id="modal-reg-id" class="font-mono text-orange-700 font-bold">MSS-2026-104</span></p>
+                    <p><strong>Class / Program:</strong> <span id="modal-reg-class">Class 8th</span></p>
+                    <p><strong>Selected Subjects:</strong> <span id="modal-reg-subjects">Science, Maths</span></p>
+                    <p><strong>Fee &amp; Payment Status:</strong> ₹<span id="modal-reg-fee">950</span> (<span id="modal-reg-paystatus">Paid</span>)</p>
+                </div>
+                <p class="text-[11px] text-slate-500">Use your Registration ID in the <strong>Student Portal</strong> to take your monthly online tests.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-2">
+                <button onclick="closeModal('email-confirmation-modal')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+                    Close
+                </button>
+                <button onclick="goToStudentPortalFromModal()" class="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow">
+                    Open Student Portal Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admin Document Viewer Modal (Student Photo & Aadhaar Card Photo) -->
+    <div id="doc-viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-extrabold text-slate-900 text-lg" id="doc-modal-title">Student Verification Documents</h3>
+                <button onclick="closeModal('doc-viewer-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-3 rounded-2xl border border-slate-200 text-center space-y-2">
+                    <span class="text-xs font-bold text-slate-700 block">Passport-Size Student Photo</span>
+                    <img id="doc-modal-photo" src="" alt="Student Photo" class="w-40 h-48 object-cover rounded-xl mx-auto border border-orange-300">
+                </div>
+                <div class="p-3 rounded-2xl border border-slate-200 text-center space-y-2">
+                    <span class="text-xs font-bold text-slate-700 block">Aadhaar Card Photo</span>
+                    <img id="doc-modal-aadhaar" src="" alt="Aadhaar Photo" class="w-full h-48 object-contain rounded-xl mx-auto border border-orange-300 bg-slate-50">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Interactive Online Test Quiz Modal -->
+    <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <div>
+                    <span id="quiz-subject-badge" class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-800 text-xs font-bold">Science</span>
+                    <h3 id="quiz-title" class="font-extrabold text-slate-900 text-lg mt-1">Monthly Test</h3>
+                </div>
+                <button onclick="closeModal('quiz-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="quiz-questions-container" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1"></div>
+            <div class="flex justify-end gap-2 pt-3 border-t">
+                <button onclick="closeModal('quiz-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">Cancel</button>
+                <button onclick="submitQuizAttempt()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+                    Submit Online Test
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Admin Edit Annual Marks Modal -->
+    <div id="edit-marks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-extrabold text-slate-900 text-base">Update Student Marks / Grade</h3>
+                <button onclick="closeModal('edit-marks-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveStudentMarks(event)" class="space-y-3">
+                <div id="edit-marks-fields" class="space-y-2.5"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow">
+                    Save Marks &amp; Update Score Card / Certificate
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Admin Edit Individual Student Fee & Payment Status Modal -->
+    <div id="edit-student-fee-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Edit Student Fee &amp; Payment Status</h3>
+                    <p id="edit-stufee-subtitle" class="text-xs text-slate-500">Student Name (MSS-2026-101)</p>
+                </div>
+                <button onclick="closeModal('edit-student-fee-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveIndividualStudentFee(event)" class="space-y-3.5 text-xs sm:text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Total Fee Amount (₹) *</label>
+                    <input type="number" id="edit-stufee-amount" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold text-slate-900 focus:border-orange-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Payment Mode *</label>
+                    <select id="edit-stufee-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                        <option value="Online UPI">Online UPI</option>
+                        <option value="Offline Cash">Offline Cash</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Payment Status *</label>
+                    <select id="edit-stufee-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                        <option value="Paid Online">Paid Online</option>
+                        <option value="Paid Offline">Paid Offline</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow">
+                    Save Student Fee &amp; Payment Details
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification Banner -->
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-amber-500/40 text-xs sm:text-sm font-semibold flex items-center gap-2.5 max-w-md no-print">
+        <i class="fa-solid fa-circle-info text-amber-400 text-base"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script>
+        // EmailJS public configuration
+        window.addEventListener('load', function () {
+            if (window.emailjs) {
+                window.emailjs.init({
+                    publicKey: '7c5jMPfyzxiFbnv9B'
+                });
+            } else {
+                console.error('EmailJS SDK failed to load.');
+            }
+        });
+    </script>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ========================================================= -->
+    
+    <script>
+        // Placeholder SVG Data URIs for pre-loaded demo student accounts
+        const DEFAULT_STUDENT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="190" viewBox="0 0 160 190"><rect width="160" height="190" fill="#ffedd5"/><circle cx="80" cy="68" r="34" fill="#ea580c"/><path d="M28 175 C28 130 132 130 132 175" fill="#9a3412"/><text x="80" y="182" font-size="11" font-family="sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">STUDENT PHOTO</text></svg>`);
+        const DEFAULT_AADHAAR_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="280" height="170" viewBox="0 0 280 170"><rect width="280" height="170" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/><rect x="0" y="0" width="280" height="26" rx="8" fill="#ea580c"/><text x="140" y="17" font-size="11" font-family="sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">GOVERNMENT OF INDIA • AADHAAR</text><rect x="20" y="45" width="55" height="65" rx="6" fill="#fed7aa"/><rect x="90" y="50" width="140" height="12" rx="4" fill="#cbd5e1"/><rect x="90" y="72" width="110" height="10" rx="4" fill="#e2e8f0"/><text x="140" y="145" font-size="14" font-family="monospace" font-weight="bold" fill="#334155" text-anchor="middle">XXXX XXXX 4812</text></svg>`);
+
+        // Application State (Persisted in localStorage)
+        const DEFAULT_COURSE_FEES = {
+            science: 450,
+            english: 450,
+            maths: 500,
+            computer: 500,
+            comp6m: 5000
+        };
+        let courseFees = { ...DEFAULT_COURSE_FEES };
+        let students = [];
+        let monthlyTests = [];
+        let teachers = [];
+        let customSubjects = [];
+        let currentPaymentMode = 'Online UPI';
+        let uploadedStudentPhoto = '';
+        let uploadedAadhaarPhoto = '';
+        let currentStudent = null;
+        let activeQuizTest = null;
+        let editingMarksRegId = null;
+        let editingFeeRegId = null;
+        let lastRegisteredStudentId = null;
+
+        // Seed Initial Demo Data (3 Pre-loaded Students + Sample Monthly Tests + Editable Course Fees)
+        function initAppData() {
+            const savedFees = localStorage.getItem('mss_course_fees_v2');
+            const savedStudents = localStorage.getItem('mss_students_v2');
+            const savedTests = localStorage.getItem('mss_tests_v2');
+            const savedTeachers = localStorage.getItem('mss_teachers_v1');
+            const savedCustomSubjects = localStorage.getItem('mss_custom_subjects_v1');
+            teachers = savedTeachers ? JSON.parse(savedTeachers) : [
+                {id:'teacher-1',name:'Mr. Deepanshu Tiwari',role:'Maths (Nursery to 8th) & Computer',qualification:'BCA from Allahabad State University',experience:'Cyber Security Analyst (TATA Forage) • Educational Manager (Admin)',contact:'9285293998'},
+                {id:'teacher-2',name:'Mrs. Shreya Tiwari',role:'Science (Class 1st to 12th)',qualification:'B.Sc. in Zoology from Bhopal University',experience:'2 Years Teaching Experience at Rewanchal Public School',contact:''},
+                {id:'teacher-3',name:'Mrs. Namrata Tiwari',role:'English (Class 1st to 12th)',qualification:'B.Sc. in Zoology from Devi Ahilya Vishwavidyalaya, Indore',experience:'Grammar, Literature & Spoken English',contact:''},
+                {id:'teacher-4',name:'Mr. Anshul Tiwari',role:'Trainee Officer',qualification:'Student Coordination & Batch Assistance',experience:'Offline Center Support & Guidance',contact:'9111840452'}
+            ];
+            customSubjects = savedCustomSubjects ? JSON.parse(savedCustomSubjects) : [];
+
+            if (savedFees) {
+                courseFees = { ...DEFAULT_COURSE_FEES, ...JSON.parse(savedFees) };
+            } else {
+                courseFees = { ...DEFAULT_COURSE_FEES };
+            }
+
+            if (savedStudents) {
+                students = JSON.parse(savedStudents);
+            } else {
+                students = [
+                    {
+                        regId: "MSS-2026-101",
+                        name: "Aarav Sharma",
+                        father: "Rajesh Sharma",
+                        mother: "Sunita Sharma",
+                        studentClass: "Class 8th",
+                        subjects: ["Science", "Maths", "Computer"],
+                        fee: 1450,
+                        mobile: "9876543210",
+                        email: "aarav.sharma@example.com",
+                        address: "Village Bhatwa, Near Lalgaon, Pincode: 486117",
+                        paymentMode: "Online UPI",
+                        paymentStatus: "Paid",
+                        utr: "439012883411",
+                        joinedDate: "2025-04-01",
+                        oneYearCompleted: true,
+                        computerCourseCompleted: false,
+                        photoData: DEFAULT_STUDENT_AVATAR,
+                        aadhaarData: DEFAULT_AADHAAR_IMG,
+                        annualMarks: {
+                            "Science": 89,
+                            "Maths": 92,
+                            "Computer": 94
+                        },
+                        completedTests: {}
+                    },
+                    {
+                        regId: "MSS-2026-103",
+                        name: "Priya Singh",
+                        father: "Suresh Singh",
+                        mother: "Meera Singh",
+                        studentClass: "Only Computer Course (6 Months)",
+                        subjects: ["Computer Course (6 Months)"],
+                        fee: 5000,
+                        mobile: "9988776655",
+                        email: "priya.singh@example.com",
+                        address: "Near Lalgaon Market, Bhatwa Road, Pincode: 486117",
+                        paymentMode: "Online UPI",
+                        paymentStatus: "Paid",
+                        utr: "438812094512",
+                        joinedDate: "2026-01-15",
+                        oneYearCompleted: false,
+                        computerCourseCompleted: true,
+                        photoData: DEFAULT_STUDENT_AVATAR,
+                        aadhaarData: DEFAULT_AADHAAR_IMG,
+                        annualMarks: {
+                            "Computer Course (6 Months)": 94
+                        },
+                        completedTests: {}
+                    },
+                    {
+                        regId: "MSS-2026-102",
+                        name: "Riya Verma",
+                        father: "Anil Verma",
+                        mother: "Kavita Verma",
+                        studentClass: "Class 6th",
+                        subjects: ["Science", "English"],
+                        fee: 900,
+                        mobile: "9123456789",
+                        email: "riya.verma@example.com",
+                        address: "Post Lalgaon, Tehsil Sirmour, Pincode: 486117",
+                        paymentMode: "Offline Cash",
+                        paymentStatus: "Paid Offline",
+                        utr: "CASH-CENTER",
+                        joinedDate: "2026-08-10",
+                        oneYearCompleted: false,
+                        computerCourseCompleted: false,
+                        photoData: DEFAULT_STUDENT_AVATAR,
+                        aadhaarData: DEFAULT_AADHAAR_IMG,
+                        annualMarks: {
+                            "Science": 84,
+                            "English": 81
+                        },
+                        completedTests: {}
+                    }
+                ];
+            }
+
+            if (savedTests) {
+                monthlyTests = JSON.parse(savedTests);
+            } else {
+                monthlyTests = [
+                    {
+                        id: "T-101",
+                        studentClass: "Class 8th",
+                        subject: "Science",
+                        title: "Monthly Test #1: Crop Production & Microorganisms",
+                        questions: [
+                            { q: "Which microorganism helps in the formation of curd?", options: ["Rhizobium", "Lactobacillus", "Amoeba", "Penicillium"], ans: 1 },
+                            { q: "Rabi crops are generally harvested in which season?", options: ["Winter", "Monsoon", "Summer", "Autumn"], ans: 0 }
+                        ]
+                    },
+                    {
+                        id: "T-102",
+                        studentClass: "Class 8th",
+                        subject: "Maths",
+                        title: "Monthly Test #2: Rational Numbers & Linear Equations",
+                        questions: [
+                            { q: "What is the additive inverse of -7/9?", options: ["-7/9", "9/7", "7/9", "0"], ans: 2 },
+                            { q: "Solve: 2x - 3 = 7", options: ["x = 2", "x = 5", "x = 4", "x = 10"], ans: 1 }
+                        ]
+                    },
+                    {
+                        id: "T-103",
+                        studentClass: "Class 8th",
+                        subject: "Computer",
+                        title: "Monthly Test #3: Computer Networks & Cyber Safety",
+                        questions: [
+                            { q: "What does LAN stand for?", options: ["Large Area Network", "Local Area Network", "Logical Array Node", "Line Access Network"], ans: 1 }
+                        ]
+                    },
+                    {
+                        id: "T-104",
+                        studentClass: "Class 6th",
+                        subject: "Science",
+                        title: "Monthly Test #1: Components of Food & Fibre",
+                        questions: [
+                            { q: "Which vitamin is synthesized in our skin in the presence of sunlight?", options: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], ans: 3 }
+                        ]
+                    },
+                    {
+                        id: "T-105",
+                        studentClass: "Class 6th",
+                        subject: "English",
+                        title: "Monthly Test #2: Nouns, Pronouns & Comprehension",
+                        questions: [
+                            { q: "Identify the collective noun in: 'A flock of birds flew over the field.'", options: ["Birds", "Flock", "Field", "Flew"], ans: 1 }
+                        ]
+                    },
+                    {
+                        id: "T-106",
+                        studentClass: "Only Computer Course (6 Months)",
+                        subject: "Computer Course (6 Months)",
+                        title: "Module Test #1: MS Office, Internet & Cyber Fundamentals",
+                        questions: [
+                            { q: "Which shortcut key is used to save a document in MS Word?", options: ["Ctrl + P", "Ctrl + S", "Ctrl + C", "Ctrl + V"], ans: 1 },
+                            { q: "What is the brain of the computer system?", options: ["Monitor", "Keyboard", "CPU", "Hard Disk"], ans: 2 }
+                        ]
+                    }
+                ];
+            }
+
+            saveState();
+            applyCourseFeesToUI();
+            generateDynamicUPIQR(0);
+        }
+
+        function escapePortalText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        // Display a small notification using the toast banner already present in the page.
+        let toastTimer = null;
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            const messageBox = document.getElementById('toast-message');
+            if (!banner || !messageBox) {
+                console.warn('Toast elements were not found:', message);
+                return;
+            }
+            messageBox.textContent = String(message ?? '');
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }, 3500);
+        }
+
+        function renderTeachers() {
+            const publicList = document.getElementById('public-teacher-list');
+            if (publicList) publicList.innerHTML = teachers.map((t, i) => `
+                <article class="glass-card rounded-3xl p-5 shadow-md border-t-4 border-t-orange-500 flex flex-col justify-between">
+                    <div class="space-y-3"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center">${escapePortalText((t.name||'T').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div><h4 class="font-extrabold text-slate-900">${escapePortalText(t.name)}</h4><span class="text-[11px] font-bold text-orange-800">${escapePortalText(t.role)}</span></div></div><div class="text-xs text-slate-600 border-t pt-3 space-y-2"><p><strong>Qualification:</strong> ${escapePortalText(t.qualification)}</p><p><strong>Experience / Expertise:</strong> ${escapePortalText(t.experience || 'Not specified')}</p></div></div>
+                    ${t.contact ? `<a href="tel:${escapePortalText(t.contact)}" class="mt-4 block text-center rounded-xl bg-orange-50 p-2 text-xs font-bold text-orange-900">Contact: ${escapePortalText(t.contact)}</a>` : ''}
+                </article>`).join('');
+            const adminList = document.getElementById('admin-teacher-list');
+            if (adminList) adminList.innerHTML = teachers.map(t => `<div class="p-3 rounded-xl border bg-white flex flex-wrap items-center justify-between gap-2"><div class="min-w-0"><b class="text-sm">${escapePortalText(t.name)}</b><p class="text-xs text-slate-600">${escapePortalText(t.role)} • ${escapePortalText(t.qualification)}</p></div><div class="flex gap-2"><button type="button" onclick="editTeacher('${t.id}')" class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">Edit</button><button type="button" onclick="deleteTeacher('${t.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-bold">Delete</button></div></div>`).join('') || '<p class="text-sm text-slate-500">No teachers added yet.</p>';
+        }
+
+async function saveTeacherFromForm(e) {
+    e.preventDefault();
+
+    const id = document.getElementById('teacher-edit-id').value || `teacher-${Date.now()}`;
+
+    const teacher = {
+        id,
+        name: document.getElementById('teacher-name').value.trim(),
+        role: document.getElementById('teacher-role').value.trim(),
+        qualification: document.getElementById('teacher-qualification').value.trim(),
+        experience: document.getElementById('teacher-experience').value.trim(),
+        contact: document.getElementById('teacher-contact').value.trim()
+    };
+
+    const oldTeachers = [...teachers];
+    const index = teachers.findIndex(t => t.id === id);
+
+    if (index >= 0) {
+        teachers[index] = teacher;
+    } else {
+        teachers.push(teacher);
+    }
+
+    try {
+        await window.firebaseSaveTeachers(teachers);
+
+        saveState();
+        renderTeachers();
+        resetTeacherForm();
+        showToast('Teacher details saved successfully in Firebase.');
+    } catch (error) {
+        teachers = oldTeachers;
+        renderTeachers();
+        console.error('Teacher save error:', error);
+        alert('Teacher save failed: ' + error.message);
+    }
+}
+
+        function editTeacher(id) {
+            const t = teachers.find(x => x.id === id); if (!t) return;
+            document.getElementById('teacher-edit-id').value=t.id; document.getElementById('teacher-name').value=t.name; document.getElementById('teacher-role').value=t.role; document.getElementById('teacher-qualification').value=t.qualification; document.getElementById('teacher-experience').value=t.experience || ''; document.getElementById('teacher-contact').value=t.contact || '';
+            document.getElementById('teacher-name').scrollIntoView({behavior:'smooth',block:'center'});
+        }
+        function resetTeacherForm() { document.getElementById('teacher-editor-form').reset(); document.getElementById('teacher-edit-id').value=''; }
+        async function deleteTeacher(id) {
+            const teacher = teachers.find(x => x.id === id);
+            if (!teacher || !confirm(`Delete ${teacher.name} from faculty list?`)) return;
+
+            const oldTeachers = [...teachers];
+            teachers = teachers.filter(x => x.id !== id);
+            renderTeachers();
+
+            try {
+                if (typeof window.firebaseSaveTeachers !== 'function') {
+                    throw new Error('Firebase is not ready. Please refresh the page and try again.');
+                }
+                await window.firebaseSaveTeachers(teachers);
+                saveState();
+                showToast('Teacher removed successfully.');
+            } catch (error) {
+                teachers = oldTeachers;
+                renderTeachers();
+                console.error('Teacher delete error:', error);
+                alert('Teacher delete failed: ' + error.message);
+            }
+        }
+
+        function renderCustomSubjects() {
+            const regList=document.getElementById('custom-subject-registration-list');
+            if(regList) regList.innerHTML=customSubjects.map((sub,i)=>`<label class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" name="subjects" value="${escapePortalText(sub.name)}" data-fee="${Number(sub.fee)||0}" data-billing="Monthly" onchange="updateFeeCalculation()" class="w-4 h-4 accent-orange-600"><span class="font-bold text-slate-800 text-sm">${escapePortalText(sub.name)}</span></span><b class="text-orange-700 text-sm">₹${Number(sub.fee).toLocaleString('en-IN')}/mo</b></label>`).join('');
+            const homeRows=document.getElementById('custom-subject-home-rows');
+            if(homeRows) homeRows.innerHTML=customSubjects.map(sub=>`<tr class="hover:bg-orange-50/50"><td class="py-4 px-5 font-bold text-slate-900">${escapePortalText(sub.name)}</td><td class="py-4 px-5 text-slate-700">All classes (except standalone 6-month course)</td><td class="py-4 px-5 text-slate-600">Offline Coaching + Online Monthly Tests</td><td class="py-4 px-5 text-right font-extrabold text-orange-700">₹${Number(sub.fee).toLocaleString('en-IN')} <span class="text-xs font-normal text-slate-500">/ month</span></td></tr>`).join('');
+            const adminList=document.getElementById('admin-custom-subject-list');
+            if(adminList) adminList.innerHTML=customSubjects.map(sub=>`<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border"><div><b class="text-sm">${escapePortalText(sub.name)}</b><p class="text-xs text-slate-500">Monthly fee: ₹${Number(sub.fee).toLocaleString('en-IN')}</p></div><button type="button" onclick="deleteCustomSubject('${sub.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-bold">Delete</button></div>`).join('') || '<p class="text-sm text-slate-500">No custom subjects added.</p>';
+        }
+        function addCustomSubject(e) {
+            e.preventDefault(); const name=document.getElementById('new-subject-name').value.trim(); const fee=Number(document.getElementById('new-subject-fee').value);
+            if(!name || !Number.isFinite(fee) || fee<0) return;
+            if([...['Science','English','Maths','Computer','Computer Course (6 Months)'],...customSubjects.map(x=>x.name)].some(x=>x.toLowerCase()===name.toLowerCase())) { showToast('This subject already exists.'); return; }
+            customSubjects.push({id:`subject-${Date.now()}`,name,fee}); saveState(); renderCustomSubjects(); document.getElementById('new-subject-name').value=''; document.getElementById('new-subject-fee').value=''; showToast('New subject added to student registration.');
+        }
+        function deleteCustomSubject(id) { const sub=customSubjects.find(x=>x.id===id); if(!sub || !confirm(`Delete subject ${sub.name}? It will be removed from new registrations.`)) return; customSubjects=customSubjects.filter(x=>x.id!==id); saveState(); renderCustomSubjects(); updateFeeCalculation(); showToast('Subject deleted from registration options.'); }
+
+        function saveState() {
+            localStorage.setItem('mss_course_fees_v2', JSON.stringify(courseFees));
+            localStorage.setItem('mss_students_v2', JSON.stringify(students));
+            localStorage.setItem('mss_tests_v2', JSON.stringify(monthlyTests));
+            localStorage.setItem('mss_teachers_v1', JSON.stringify(teachers));
+            localStorage.setItem('mss_custom_subjects_v1', JSON.stringify(customSubjects));
+        }
+
+        // Sync Live Editable Course Fees across Home Fee Table, Registration Form, Calculator, QR & Admin Inputs
+        function applyCourseFeesToUI() {
+            // 1. Update Home Fee Table
+            document.getElementById('home-fee-science').innerText = Number(courseFees.science).toLocaleString('en-IN');
+            document.getElementById('home-fee-english').innerText = Number(courseFees.english).toLocaleString('en-IN');
+            document.getElementById('home-fee-maths').innerText = Number(courseFees.maths).toLocaleString('en-IN');
+            document.getElementById('home-fee-computer').innerText = Number(courseFees.computer).toLocaleString('en-IN');
+            document.getElementById('home-fee-comp6m').innerText = Number(courseFees.comp6m).toLocaleString('en-IN');
+
+            // 2. Update Registration Form Checkboxes & Visible Labels
+            const sciCb = document.getElementById('subject-science-checkbox');
+            const engCb = document.getElementById('subject-english-checkbox');
+            const mathCb = document.getElementById('subject-maths-checkbox');
+            const compCb = document.getElementById('subject-computer-checkbox');
+            const comp6mCb = document.getElementById('subject-comp6m-checkbox');
+
+            sciCb.dataset.fee = courseFees.science;
+            engCb.dataset.fee = courseFees.english;
+            mathCb.dataset.fee = courseFees.maths;
+            compCb.dataset.fee = courseFees.computer;
+            comp6mCb.dataset.fee = courseFees.comp6m;
+
+            document.getElementById('reg-label-science').innerText = Number(courseFees.science).toLocaleString('en-IN');
+            document.getElementById('reg-label-english').innerText = Number(courseFees.english).toLocaleString('en-IN');
+            document.getElementById('reg-label-maths').innerText = Number(courseFees.maths).toLocaleString('en-IN');
+            document.getElementById('reg-label-computer').innerText = Number(courseFees.computer).toLocaleString('en-IN');
+            document.getElementById('reg-label-comp6m').innerText = Number(courseFees.comp6m).toLocaleString('en-IN');
+
+            // 3. Populate Admin Fee Editor Inputs
+            const inpSci = document.getElementById('adm-input-fee-science');
+            if (inpSci) {
+                inpSci.value = courseFees.science;
+                document.getElementById('adm-input-fee-english').value = courseFees.english;
+                document.getElementById('adm-input-fee-maths').value = courseFees.maths;
+                document.getElementById('adm-input-fee-computer').value = courseFees.computer;
+                document.getElementById('adm-input-fee-comp6m').value = courseFees.comp6m;
+            }
+
+            // 4. Recalculate active registration fee & dynamic QR code
+            updateFeeCalculation();
+        }
+
+        // Exact Fee Calculation (Only Selected Subjects Charged)
+        function updateFeeCalculation() {
+            const checkboxes = document.querySelectorAll('input[name="subjects"]:checked');
+            const listEl = document.getElementById('fee-breakdown-list');
+            let total = 0;
+
+            if (checkboxes.length === 0) {
+                listEl.innerHTML = `<p class="text-slate-400 italic">No subjects selected yet. Unselected subjects = ₹0.</p>`;
+            } else {
+                let html = '';
+                checkboxes.forEach(cb => {
+                    const fee = Number(cb.dataset.fee);
+                    const billing = cb.dataset.billing;
+                    total += fee;
+                    html += `
+                        <div class="flex items-center justify-between bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700">
+                            <div>
+                                <span class="font-bold text-white block">${cb.value}</span>
+                                <span class="text-[10px] text-amber-300">${billing}</span>
+                            </div>
+                            <span class="font-extrabold text-emerald-400">₹${fee.toLocaleString('en-IN')}</span>
+                        </div>
+                    `;
+                });
+                listEl.innerHTML = html;
+            }
+
+            document.getElementById('total-fee-amount').innerText = total.toLocaleString('en-IN');
+            document.getElementById('qr-amount-label').innerText = total.toLocaleString('en-IN');
+            document.getElementById('cash-amount-label').innerText = total.toLocaleString('en-IN');
+
+            generateDynamicUPIQR(total);
+        }
+
+        // Generate Dynamic UPI QR Code for Deepanshu Tiwari (9399263316@axl)
+        function generateDynamicUPIQR(amount) {
+            const qrContainer = document.getElementById('dynamic-upi-qr');
+            qrContainer.innerHTML = '';
+            const upiUri = amount > 0
+                ? `upi://pay?pa=9399263316@axl&pn=Deepanshu%20Tiwari&am=${amount}&cu=INR&tn=Mahavir%20Shikshan%20Sansthan%20Fee`
+                : `upi://pay?pa=9399263316@axl&pn=Deepanshu%20Tiwari&cu=INR`;
+
+            new QRCode(qrContainer, {
+                text: upiUri,
+                width: 148,
+                height: 148,
+                colorDark: "#0f172a",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        // Switch Payment Mode (Online UPI vs Offline Cash)
+        function setPaymentMode(mode) {
+            currentPaymentMode = mode;
+            const btnUpi = document.getElementById('btn-mode-upi');
+            const btnCash = document.getElementById('btn-mode-cash');
+            const boxUpi = document.getElementById('upi-payment-box');
+            const boxCash = document.getElementById('cash-payment-box');
+            const utrInput = document.getElementById('reg-utr');
+
+            if (mode === 'Online UPI') {
+                btnUpi.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-orange-600 text-white border-2 border-orange-400 transition flex items-center justify-center gap-1.5';
+                btnCash.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition flex items-center justify-center gap-1.5';
+                boxUpi.classList.remove('hidden');
+                boxCash.classList.add('hidden');
+                utrInput.required = true;
+            } else {
+                btnCash.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white border-2 border-emerald-400 transition flex items-center justify-center gap-1.5';
+                btnUpi.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition flex items-center justify-center gap-1.5';
+                boxCash.classList.remove('hidden');
+                boxUpi.classList.add('hidden');
+                utrInput.required = false;
+            }
+        }
+
+        // Image FileReader Preview for Student Photo & Aadhaar Card
+        function previewUploadedImage(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (type === 'student') {
+                    uploadedStudentPhoto = e.target.result;
+                    document.getElementById('preview-student-img').src = uploadedStudentPhoto;
+                    document.getElementById('preview-student-box').classList.remove('hidden');
+                } else {
+                    uploadedAadhaarPhoto = e.target.result;
+                    document.getElementById('preview-aadhaar-img').src = uploadedAadhaarPhoto;
+                    document.getElementById('preview-aadhaar-box').classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Handle New Student Registration Submission
+        async function handleRegistrationSubmit(e) {
+            e.preventDefault();
+            const checkedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked'));
+            if (checkedSubjects.length === 0) {
+                showToast("Please select at least one subject or course before submitting.");
+                return;
+            }
+
+            const subjectsList = checkedSubjects.map(cb => cb.value);
+            const totalFee = checkedSubjects.reduce((sum, cb) => sum + Number(cb.dataset.fee), 0);
+            const regId = `MSS-2026-${100 + students.length + 1}`;
+            const utrVal = document.getElementById('reg-utr').value.trim();
+
+            if (currentPaymentMode === 'Online UPI' && !utrVal) {
+                showToast("Please enter the UPI Transaction / UTR ID after scanning the QR code.");
+                return;
+            }
+
+            const initialMarks = {};
+            subjectsList.forEach(sub => initialMarks[sub] = 85);
+
+            const newStudent = {
+                regId,
+                name: document.getElementById('reg-name').value.trim(),
+                father: document.getElementById('reg-father').value.trim(),
+                mother: document.getElementById('reg-mother').value.trim(),
+                studentClass: document.getElementById('reg-class').value,
+                subjects: subjectsList,
+                fee: totalFee,
+                mobile: document.getElementById('reg-mobile').value.trim(),
+                email: document.getElementById('reg-email').value.trim(),
+                address: document.getElementById('reg-address').value.trim(),
+                paymentMode: currentPaymentMode,
+                paymentStatus: currentPaymentMode === 'Online UPI' ? 'Paid (UPI Verified)' : 'Pending Cash at Center',
+                utr: currentPaymentMode === 'Online UPI' ? utrVal : 'PAY-AT-CENTER',
+                joinedDate: new Date().toISOString().split('T')[0],
+                oneYearCompleted: false,
+                computerCourseCompleted: false,
+                photoData: uploadedStudentPhoto || DEFAULT_STUDENT_AVATAR,
+                aadhaarData: uploadedAadhaarPhoto || DEFAULT_AADHAAR_IMG,
+                annualMarks: initialMarks,
+                completedTests: {}
+            };
+
+            students.unshift(newStudent);
+            saveState();
+            lastRegisteredStudentId = regId;
+
+            // EmailJS: notify the Educational Manager about the new registration.
+            // Aadhaar and photo files are deliberately NOT sent by email.
+            try {
+                if (!window.emailjs) {
+                    throw new Error('EmailJS SDK did not load. Check your internet connection.');
+                }
+
+                await window.emailjs.send(
+                    'service_2ps5xsf',
+                    'template_gz3e01i',
+                    {
+                        to_email: 'dttiwari2007006@gmail.com',
+                        admin_email: 'dttiwari2007006@gmail.com',
+                        student_name: newStudent.name,
+                        student_reg_id: newStudent.regId,
+                        student_class: newStudent.studentClass,
+                        father_name: newStudent.father,
+                        mother_name: newStudent.mother,
+                        student_mobile: newStudent.mobile,
+                        student_email: newStudent.email,
+                        student_address: newStudent.address,
+                        selected_subjects: newStudent.subjects.join(', '),
+                        total_fee: `₹${newStudent.fee.toLocaleString('en-IN')}`,
+                        payment_mode: newStudent.paymentMode,
+                        payment_status: newStudent.paymentStatus,
+                        utr_id: newStudent.utr,
+                        registration_date: newStudent.joinedDate
+                    }
+                );
+                showToast('Registration saved and admin email notification sent successfully.');
+            } catch (emailError) {
+                console.error('Admin EmailJS notification failed:', emailError);
+                showToast('Registration saved, but admin email could not be sent. Check EmailJS settings.');
+            }
+
+            // Populate Admission Confirmation Email Modal
+            document.getElementById('modal-email-to').innerText = newStudent.email;
+            document.getElementById('modal-student-name').innerText = newStudent.name;
+            document.getElementById('modal-reg-id').innerText = newStudent.regId;
+            document.getElementById('modal-reg-class').innerText = newStudent.studentClass;
+            document.getElementById('modal-reg-subjects').innerText = newStudent.subjects.join(', ');
+            document.getElementById('modal-reg-fee').innerText = newStudent.fee.toLocaleString('en-IN');
+            document.getElementById('modal-reg-paystatus').innerText = newStudent.paymentStatus;
+            document.getElementById('email-confirmation-modal').classList.remove('hidden');
+
+            // Reset Form
+            document.getElementById('registration-form').reset();
+            uploadedStudentPhoto = '';
+            uploadedAadhaarPhoto = '';
+            document.getElementById('preview-student-box').classList.add('hidden');
+            document.getElementById('preview-aadhaar-box').classList.add('hidden');
+            updateFeeCalculation();
+        }
+
+        function goToStudentPortalFromModal() {
+            closeModal('email-confirmation-modal');
+            switchMainTab('student');
+            if (lastRegisteredStudentId) {
+                loadDemoStudent(lastRegisteredStudentId);
+            }
+        }
+
+        // Student Portal Login & Dashboard Rendering
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const regId = document.getElementById('student-login-id').value.trim().toUpperCase();
+            loadDemoStudent(regId);
+        }
+
+        function loadDemoStudent(regId) {
+            const found = students.find(s => s.regId.toUpperCase() === regId.toUpperCase());
+            if (!found) {
+                showToast(`No student record found for ID: ${regId}`);
+                return;
+            }
+            currentStudent = found;
+            document.getElementById('student-login-id').value = found.regId;
+            document.getElementById('student-dashboard-content').classList.remove('hidden');
+
+            document.getElementById('sp-photo').src = currentStudent.photoData || DEFAULT_STUDENT_AVATAR;
+            document.getElementById('sp-name').innerText = currentStudent.name;
+            document.getElementById('sp-regid').innerText = currentStudent.regId;
+            document.getElementById('sp-class').innerText = currentStudent.studentClass;
+            document.getElementById('sp-subjects').innerText = currentStudent.subjects.join(', ');
+            document.getElementById('sp-joined').innerText = currentStudent.joinedDate;
+            document.getElementById('sp-fee').innerText = currentStudent.fee.toLocaleString('en-IN');
+            document.getElementById('sp-paymode').innerText = `${currentStudent.paymentMode} • ${currentStudent.paymentStatus}`;
+
+            // Toggle Computer Certificate tab visibility
+            const hasCompCourse = currentStudent.subjects.includes('Computer Course (6 Months)');
+            const btnCompCert = document.getElementById('sp-tab-compcert');
+            if (hasCompCourse) {
+                btnCompCert.classList.remove('hidden');
+            } else {
+                btnCompCert.classList.add('hidden');
+            }
+
+            switchStudentSubTab('tests');
+            renderStudentMonthlyTests();
+            renderStudentScoreCard();
+            renderStudentComputerCertificate();
+            showToast(`Welcome, ${currentStudent.name}!`);
+        }
+
+        function switchStudentSubTab(sub) {
+            const testsSec = document.getElementById('sp-section-tests');
+            const scSec = document.getElementById('sp-section-scorecard');
+            const ccSec = document.getElementById('sp-section-compcert');
+            const btnTests = document.getElementById('sp-tab-tests');
+            const btnSc = document.getElementById('sp-tab-scorecard');
+            const btnCc = document.getElementById('sp-tab-compcert');
+
+            const activeCls = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow transition';
+            const inactiveCls = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white/70 transition';
+
+            testsSec.classList.add('hidden');
+            scSec.classList.add('hidden');
+            ccSec.classList.add('hidden');
+            btnTests.className = inactiveCls;
+            btnSc.className = inactiveCls;
+            if (!btnCc.classList.contains('hidden')) btnCc.className = inactiveCls;
+
+            if (sub === 'tests') {
+                testsSec.classList.remove('hidden');
+                btnTests.className = activeCls;
+            } else if (sub === 'scorecard') {
+                scSec.classList.remove('hidden');
+                btnSc.className = activeCls;
+            } else if (sub === 'compcert') {
+                ccSec.classList.remove('hidden');
+                btnCc.className = activeCls;
+            }
+        }
+
+        // Filter Monthly Tests by Student's Class & Selected Subjects (Max 7)
+        function renderStudentMonthlyTests() {
+            if (!currentStudent) return;
+            const matching = monthlyTests
+                .filter(t => t.studentClass === currentStudent.studentClass && currentStudent.subjects.includes(t.subject))
+                .slice(0, 7);
+
+            document.getElementById('sp-test-count').innerText = matching.length;
+            const grid = document.getElementById('sp-tests-grid');
+
+            if (matching.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-6 text-center text-sm text-slate-600">
+                        No monthly tests uploaded yet for <strong>${currentStudent.studentClass}</strong> (${currentStudent.subjects.join(', ')}). Admin can publish up to 7 monthly tests.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = matching.map((t, index) => {
+                const scoreInfo = currentStudent.completedTests ? currentStudent.completedTests[t.id] : null;
+                return `
+                    <div class="glass-card rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4 border-t-4 border-t-orange-500">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-800 text-[11px] font-bold">${t.subject}</span>
+                                <span class="text-[11px] font-bold text-slate-400">Test #${index + 1} of 7</span>
+                            </div>
+                            <h5 class="font-extrabold text-slate-900 text-sm leading-snug">${t.title}</h5>
+                            <p class="text-xs text-slate-500">${t.questions.length} Question(s) • Online Assessment</p>
+                        </div>
+                        <div>
+                            ${scoreInfo
+                                ? `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-between">
+                                        <span><i class="fa-solid fa-circle-check mr-1"></i> Completed</span>
+                                        <span>Score: ${scoreInfo.score}/${scoreInfo.total}</span>
+                                   </div>`
+                                : `<button onclick="openQuizModal('${t.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-orange-600 text-white font-bold text-xs transition">
+                                        Start Online Test
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openQuizModal(testId) {
+            const test = monthlyTests.find(t => t.id === testId);
+            if (!test) return;
+            activeQuizTest = test;
+            document.getElementById('quiz-subject-badge').innerText = `${test.studentClass} • ${test.subject}`;
+            document.getElementById('quiz-title').innerText = test.title;
+
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = test.questions.map((item, qIdx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <p class="font-bold text-slate-900 text-sm">Q${qIdx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-orange-400 cursor-pointer text-xs font-medium">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="accent-orange-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+
+        function submitQuizAttempt() {
+            if (!activeQuizTest || !currentStudent) return;
+            let correct = 0;
+            activeQuizTest.questions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                if (selected && Number(selected.value) === item.ans) {
+                    correct++;
+                }
+            });
+
+            if (!currentStudent.completedTests) currentStudent.completedTests = {};
+            currentStudent.completedTests[activeQuizTest.id] = {
+                score: correct,
+                total: activeQuizTest.questions.length
+            };
+            saveState();
+            closeModal('quiz-modal');
+            renderStudentMonthlyTests();
+            showToast(`Test Submitted! You scored ${correct} out of ${activeQuizTest.questions.length}.`);
+        }
+
+        // Render Yearly Score Card (Strictly Unlocked Only for 1-Year Completed Students)
+        function renderStudentScoreCard() {
+            const lockedBox = document.getElementById('scorecard-locked-box');
+            const unlockedBox = document.getElementById('scorecard-unlocked-box');
+
+            if (!currentStudent || !currentStudent.oneYearCompleted) {
+                lockedBox.classList.remove('hidden');
+                unlockedBox.classList.add('hidden');
+                return;
+            }
+
+            lockedBox.classList.add('hidden');
+            unlockedBox.classList.remove('hidden');
+
+            document.getElementById('sc-regid').innerText = currentStudent.regId;
+            document.getElementById('sc-class').innerText = currentStudent.studentClass;
+            document.getElementById('sc-name').innerText = currentStudent.name;
+            document.getElementById('sc-joined').innerText = currentStudent.joinedDate;
+            document.getElementById('sc-father').innerText = currentStudent.father;
+            document.getElementById('sc-mother').innerText = currentStudent.mother;
+            document.getElementById('sc-photo').src = currentStudent.photoData || DEFAULT_STUDENT_AVATAR;
+
+            const tbody = document.getElementById('sc-marks-tbody');
+            let totalMax = 0;
+            let totalObt = 0;
+
+            tbody.innerHTML = currentStudent.subjects.map((sub, idx) => {
+                const marks = (currentStudent.annualMarks && currentStudent.annualMarks[sub] !== undefined)
+                    ? Number(currentStudent.annualMarks[sub])
+                    : 85;
+                totalMax += 100;
+                totalObt += marks;
+                const grade = marks >= 90 ? 'A+' : (marks >= 75 ? 'A' : (marks >= 60 ? 'B' : 'C'));
+                return `
+                    <tr>
+                        <td class="border border-slate-400 py-2 px-4">${idx + 1}</td>
+                        <td class="border border-slate-400 py-2 px-4 font-bold">${sub}</td>
+                        <td class="border border-slate-400 py-2 px-4 text-center">100</td>
+                        <td class="border border-slate-400 py-2 px-4 text-center font-bold">${marks}</td>
+                        <td class="border border-slate-400 py-2 px-4 text-center font-bold text-orange-800">${grade}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const pct = totalMax > 0 ? ((totalObt / totalMax) * 100).toFixed(1) : '0.0';
+            const overallGrade = pct >= 90 ? 'A+' : (pct >= 75 ? 'A' : 'B');
+            document.getElementById('sc-total-max').innerText = totalMax;
+            document.getElementById('sc-total-obt').innerText = totalObt;
+            document.getElementById('sc-overall-pct').innerText = `${pct}% (${overallGrade})`;
+        }
+
+        // Render 6-Month Computer Course Completion Certificate
+        function renderStudentComputerCertificate() {
+            const lockedBox = document.getElementById('compcert-locked-box');
+            const unlockedBox = document.getElementById('compcert-unlocked-box');
+
+            if (!currentStudent || !currentStudent.subjects.includes('Computer Course (6 Months)')) {
+                lockedBox.classList.add('hidden');
+                unlockedBox.classList.add('hidden');
+                return;
+            }
+
+            if (!currentStudent.computerCourseCompleted) {
+                lockedBox.classList.remove('hidden');
+                unlockedBox.classList.add('hidden');
+                return;
+            }
+
+            lockedBox.classList.add('hidden');
+            unlockedBox.classList.remove('hidden');
+
+            document.getElementById('cc-name').innerText = currentStudent.name;
+            document.getElementById('cc-father').innerText = currentStudent.father;
+            document.getElementById('cc-mother').innerText = currentStudent.mother;
+            document.getElementById('cc-regid').innerText = currentStudent.regId;
+            document.getElementById('cc-joined').innerText = currentStudent.joinedDate;
+            document.getElementById('cc-photo').src = currentStudent.photoData || DEFAULT_STUDENT_AVATAR;
+
+            const marks = (currentStudent.annualMarks && currentStudent.annualMarks['Computer Course (6 Months)'] !== undefined)
+                ? Number(currentStudent.annualMarks['Computer Course (6 Months)'])
+                : 90;
+            const grade = marks >= 90 ? 'A+ (Distinction)' : (marks >= 75 ? 'A (First Class)' : 'B (Pass)');
+            document.getElementById('cc-grade').innerText = `${marks}% — ${grade}`;
+        }
+
+        // Clean A4 Print Handler
+        function printOfficialDocument(elementId) {
+            document.querySelectorAll('.print-active-doc').forEach(el => el.classList.remove('print-active-doc'));
+            const target = document.getElementById(elementId);
+            if (target) {
+                target.classList.add('print-active-doc');
+                window.print();
+            }
+        }
+
+        // =========================================================
+        // ADMIN PANEL (EDUCATIONAL MANAGER) LOGIC
+        // =========================================================
+        async function handleAdminLogout() {
+            try {
+                if (window.firebaseAdminSignOut) await window.firebaseAdminSignOut();
+                document.getElementById('admin-dashboard-box').classList.add('hidden');
+                document.getElementById('admin-lock-box').classList.remove('hidden');
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-email-input').value = '';
+                showToast('Admin logged out successfully.');
+            } catch (error) {
+                console.error('Admin logout failed:', error);
+                showToast('Logout failed. Please try again.');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+            const password = document.getElementById('admin-password-input').value;
+            const allowedAdminEmail = 'dttiwari2007006@gmail.com';
+            const errorBox = document.getElementById('admin-login-error');
+            const loginButton = document.getElementById('admin-login-button');
+            errorBox.classList.add('hidden');
+            loginButton.disabled = true;
+            loginButton.textContent = 'Checking Firebase login...';
+            try {
+                if (email !== allowedAdminEmail) {
+                    throw new Error('This email is not authorized for the Admin Panel.');
+                }
+                if (typeof window.firebaseAdminSignIn !== 'function') {
+                    throw new Error('Firebase Authentication is not ready. Please refresh and try again.');
+                }
+                await window.firebaseAdminSignIn(email, password);
+                document.getElementById('admin-lock-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                renderAdminStudents();
+                renderAdminTests();
+                showToast('Admin login successful!');
+            } catch (error) {
+                console.error('Admin login failed:', error);
+                let message = 'Login failed. Check your email and password.';
+                if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password') message = 'Email ya password galat hai.';
+                else if (error.code === 'auth/invalid-email') message = 'Valid email address enter karein.';
+                else if (error.code === 'auth/too-many-requests') message = 'Bahut attempts ho gaye. Thodi der baad try karein.';
+                else if (error.message === 'This email is not authorized for the Admin Panel.') message = 'Sirf authorized Admin Email se login kar sakte hain.';
+                else if (error.message) message = error.message;
+                errorBox.textContent = message;
+                errorBox.classList.remove('hidden');
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = 'Login to Admin Dashboard';
+            }
+        }
+
+        function switchAdminSubTab(sub) {
+            const stuSec = document.getElementById('adm-section-students');
+            const feeSec = document.getElementById('adm-section-fees');
+            const tstSec = document.getElementById('adm-section-tests');
+            const btnStu = document.getElementById('adm-btn-students');
+            const btnFee = document.getElementById('adm-btn-fees');
+            const btnTst = document.getElementById('adm-btn-tests');
+            const manageSec = document.getElementById('adm-section-manage');
+            const btnManage = document.getElementById('adm-btn-manage');
+
+            const activeCls = 'px-4 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow transition';
+            const inactiveCls = 'px-4 py-2 rounded-xl text-xs font-bold bg-orange-100 text-slate-800 hover:bg-orange-200 transition';
+
+            stuSec.classList.add('hidden');
+            feeSec.classList.add('hidden');
+            tstSec.classList.add('hidden');
+            manageSec.classList.add('hidden');
+            btnStu.className = inactiveCls;
+            btnFee.className = inactiveCls;
+            btnTst.className = inactiveCls;
+            btnManage.className = inactiveCls;
+
+            if (sub === 'students') {
+                stuSec.classList.remove('hidden');
+                btnStu.className = activeCls;
+            } else if (sub === 'fees') {
+                feeSec.classList.remove('hidden');
+                btnFee.className = activeCls;
+                applyCourseFeesToUI();
+            } else if (sub === 'manage') {
+                manageSec.classList.remove('hidden'); btnManage.className = activeCls; renderTeachers(); renderCustomSubjects();
+            } else {
+                tstSec.classList.remove('hidden'); btnTst.className = activeCls;
+            }
+        }
+
+        function handleAdminSaveFees(e) {
+            e.preventDefault();
+            courseFees = {
+                science: Math.max(0, Number(document.getElementById('adm-input-fee-science').value)),
+                english: Math.max(0, Number(document.getElementById('adm-input-fee-english').value)),
+                maths: Math.max(0, Number(document.getElementById('adm-input-fee-maths').value)),
+                computer: Math.max(0, Number(document.getElementById('adm-input-fee-computer').value)),
+                comp6m: Math.max(0, Number(document.getElementById('adm-input-fee-comp6m').value))
+            };
+            saveState();
+            applyCourseFeesToUI();
+            showToast("Course & Subject Fees updated across the entire portal!");
+        }
+
+        function handleAdminResetFees() {
+            courseFees = { ...DEFAULT_COURSE_FEES };
+            saveState();
+            applyCourseFeesToUI();
+            showToast("All course & subject fees reset to default rates.");
+        }
+
+        function renderAdminStudents() {
+            document.getElementById('adm-student-count').innerText = students.length;
+            const tbody = document.getElementById('adm-students-tbody');
+
+            tbody.innerHTML = students.map(s => `
+                <tr class="hover:bg-orange-50/40 align-top">
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-start gap-2.5">
+                            <img src="${s.photoData || DEFAULT_STUDENT_AVATAR}" alt="Photo" class="w-11 h-14 object-cover rounded-lg border border-orange-300 shrink-0">
+                            <div>
+                                <span class="font-extrabold text-slate-900 block">${s.name}</span>
+                                <span class="font-mono text-[11px] text-orange-700 font-bold block">${s.regId}</span>
+                                <span class="text-[11px] text-slate-500 block">F: ${s.father} | M: ${s.mother}</span>
+                                <button onclick="openDocViewer('${s.regId}')" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline">
+                                    <i class="fa-solid fa-id-card"></i> View Photo &amp; Aadhaar
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="font-bold text-slate-800 block">${s.studentClass}</span>
+                        <span class="text-xs text-slate-600 block mt-0.5">${s.subjects.join(', ')}</span>
+                        <span class="text-[11px] text-slate-400 block mt-0.5">Joined: ${s.joinedDate}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs">
+                        <span class="font-bold text-slate-800 block">${s.mobile}</span>
+                        <span class="text-blue-700 block">${s.email}</span>
+                        <span class="text-slate-500 block mt-0.5 max-w-[190px]">${s.address}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs">
+                        <span class="font-extrabold text-emerald-700 text-sm block">₹${s.fee.toLocaleString('en-IN')}</span>
+                        <span class="text-slate-600 block">${s.paymentMode}</span>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${s.paymentStatus.includes('Paid') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${s.paymentStatus}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs space-y-1">
+                        <span class="inline-block px-2.5 py-1 rounded-lg font-bold ${s.oneYearCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                            ${s.oneYearCompleted ? '1-Yr Score Card: Unlocked' : '1-Yr Score Card: Locked'}
+                        </span>
+                        ${s.subjects.includes('Computer Course (6 Months)') ? `
+                            <span class="block px-2.5 py-1 rounded-lg font-bold ${s.computerCourseCompleted ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">
+                                ${s.computerCourseCompleted ? '6-Mo Computer Cert: Unlocked' : '6-Mo Computer Cert: Pending'}
+                            </span>
+                        ` : ''}
+                    </td>
+                    <td class="py-3.5 px-4 text-right space-y-1.5">
+                        <button onclick="openEditStudentFeeModal('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                            Edit Fee / Payment
+                        </button>
+                        <button onclick="toggleOneYearStatus('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-900 text-[11px] font-bold transition">
+                            ${s.oneYearCompleted ? 'Lock 1-Yr Score Card' : 'Unlock 1-Yr Score Card'}
+                        </button>
+                        ${s.subjects.includes('Computer Course (6 Months)') ? `
+                            <button onclick="toggleComputerCourseStatus('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-[11px] font-bold transition">
+                                ${s.computerCourseCompleted ? 'Lock Computer Cert' : 'Unlock Computer Cert'}
+                            </button>
+                        ` : ''}
+                        <button onclick="openEditMarksModal('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold transition">
+                            Enter Marks / Grade
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openEditStudentFeeModal(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            editingFeeRegId = regId;
+            document.getElementById('edit-stufee-subtitle').innerText = `${s.name} (${s.regId})`;
+            document.getElementById('edit-stufee-amount').value = s.fee;
+            document.getElementById('edit-stufee-mode').value = s.paymentMode === 'Offline Cash' ? 'Offline Cash' : 'Online UPI';
+
+            const statusSelect = document.getElementById('edit-stufee-status');
+            if (s.paymentStatus.includes('Offline')) {
+                statusSelect.value = 'Paid Offline';
+            } else if (s.paymentStatus.includes('Paid')) {
+                statusSelect.value = 'Paid Online';
+            } else {
+                statusSelect.value = 'Pending';
+            }
+            document.getElementById('edit-student-fee-modal').classList.remove('hidden');
+        }
+
+        function saveIndividualStudentFee(e) {
+            e.preventDefault();
+            const s = students.find(x => x.regId === editingFeeRegId);
+            if (!s) return;
+            s.fee = Math.max(0, Number(document.getElementById('edit-stufee-amount').value));
+            s.paymentMode = document.getElementById('edit-stufee-mode').value;
+            s.paymentStatus = document.getElementById('edit-stufee-status').value;
+            saveState();
+            closeModal('edit-student-fee-modal');
+            renderAdminStudents();
+            showToast(`Fee & payment status updated for ${s.name} (${s.paymentStatus})!`);
+        }
+
+        function renderAdminStudents() {
+            document.getElementById('adm-student-count').innerText = students.length;
+            const tbody = document.getElementById('adm-students-tbody');
+
+            tbody.innerHTML = students.map(s => `
+                <tr class="hover:bg-orange-50/40 align-top">
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-start gap-2.5">
+                            <img src="${s.photoData || DEFAULT_STUDENT_AVATAR}" alt="Photo" class="w-11 h-14 object-cover rounded-lg border border-orange-300 shrink-0">
+                            <div>
+                                <span class="font-extrabold text-slate-900 block">${s.name}</span>
+                                <span class="font-mono text-[11px] text-orange-700 font-bold block">${s.regId}</span>
+                                <span class="text-[11px] text-slate-500 block">F: ${s.father} | M: ${s.mother}</span>
+                                <button onclick="openDocViewer('${s.regId}')" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline">
+                                    <i class="fa-solid fa-id-card"></i> View Photo &amp; Aadhaar
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="font-bold text-slate-800 block">${s.studentClass}</span>
+                        <span class="text-xs text-slate-600 block mt-0.5">${s.subjects.join(', ')}</span>
+                        <span class="text-[11px] text-slate-400 block mt-0.5">Joined: ${s.joinedDate}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs">
+                        <span class="font-bold text-slate-800 block">${s.mobile}</span>
+                        <span class="text-blue-700 block">${s.email}</span>
+                        <span class="text-slate-500 block mt-0.5 max-w-[190px]">${s.address}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs">
+                        <span class="font-extrabold text-emerald-700 text-sm block">₹${s.fee.toLocaleString('en-IN')}</span>
+                        <span class="text-slate-600 block">${s.paymentMode}</span>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${s.paymentStatus.includes('Paid') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${s.paymentStatus}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs space-y-1">
+                        <span class="inline-block px-2.5 py-1 rounded-lg font-bold ${s.oneYearCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                            ${s.oneYearCompleted ? '1-Yr Score Card: Unlocked' : '1-Yr Score Card: Locked'}
+                        </span>
+                        ${s.subjects.includes('Computer Course (6 Months)') ? `
+                            <span class="block px-2.5 py-1 rounded-lg font-bold ${s.computerCourseCompleted ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">
+                                ${s.computerCourseCompleted ? '6-Mo Computer Cert: Unlocked' : '6-Mo Computer Cert: Pending'}
+                            </span>
+                        ` : ''}
+                    </td>
+                    <td class="py-3.5 px-4 text-right space-y-1.5">
+                        ${!s.paymentStatus.includes('Paid') ? `
+                            <button onclick="markStudentPaid('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                                Verify Paid &amp; Email
+                            </button>
+                        ` : ''}
+                        <button onclick="toggleOneYearStatus('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-900 text-[11px] font-bold transition">
+                            ${s.oneYearCompleted ? 'Lock 1-Yr Score Card' : 'Unlock 1-Yr Score Card'}
+                        </button>
+                        ${s.subjects.includes('Computer Course (6 Months)') ? `
+                            <button onclick="toggleComputerCourseStatus('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-[11px] font-bold transition">
+                                ${s.computerCourseCompleted ? 'Lock Computer Cert' : 'Unlock Computer Cert'}
+                            </button>
+                        ` : ''}
+                        <button onclick="openEditMarksModal('${s.regId}')" class="block w-full px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold transition">
+                            Enter Marks / Grade
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openDocViewer(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            document.getElementById('doc-modal-title').innerText = `${s.name} (${s.regId}) — Uploaded Documents`;
+            document.getElementById('doc-modal-photo').src = s.photoData || DEFAULT_STUDENT_AVATAR;
+            document.getElementById('doc-modal-aadhaar').src = s.aadhaarData || DEFAULT_AADHAAR_IMG;
+            document.getElementById('doc-viewer-modal').classList.remove('hidden');
+        }
+
+        function markStudentPaid(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            s.paymentStatus = 'Paid (Verified by Admin)';
+            saveState();
+            renderAdminStudents();
+            showToast(`Payment verified & Admission Confirmation sent to ${s.email}!`);
+        }
+
+        function toggleOneYearStatus(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            s.oneYearCompleted = !s.oneYearCompleted;
+            saveState();
+            renderAdminStudents();
+            showToast(s.oneYearCompleted
+                ? `1-Year Completed! Yearly Score Card unlocked for ${s.name}.`
+                : `Yearly Score Card locked for ${s.name}.`
+            );
+        }
+
+        function toggleComputerCourseStatus(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            s.computerCourseCompleted = !s.computerCourseCompleted;
+            saveState();
+            renderAdminStudents();
+            showToast(s.computerCourseCompleted
+                ? `6-Month Computer Course Completed! Certificate unlocked for ${s.name}.`
+                : `6-Month Computer Course Certificate locked for ${s.name}.`
+            );
+        }
+
+        function openEditMarksModal(regId) {
+            const s = students.find(x => x.regId === regId);
+            if (!s) return;
+            editingMarksRegId = regId;
+            const fields = document.getElementById('edit-marks-fields');
+            fields.innerHTML = s.subjects.map(sub => {
+                const val = (s.annualMarks && s.annualMarks[sub] !== undefined) ? s.annualMarks[sub] : 85;
+                return `
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${sub} (Marks out of 100)</label>
+                        <input type="number" min="0" max="100" data-subject="${sub}" value="${val}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('edit-marks-modal').classList.remove('hidden');
+        }
+
+        function saveStudentMarks(e) {
+            e.preventDefault();
+            const s = students.find(x => x.regId === editingMarksRegId);
+            if (!s) return;
+            if (!s.annualMarks) s.annualMarks = {};
+            document.querySelectorAll('#edit-marks-fields input').forEach(inp => {
+                s.annualMarks[inp.dataset.subject] = Number(inp.value);
+            });
+            saveState();
+            closeModal('edit-marks-modal');
+            renderAdminStudents();
+            showToast(`Marks updated for ${s.name}!`);
+        }
+
+        // Admin Manage Monthly Tests (Enforcing Max 7 Monthly Tests)
+        function handleAdminAddTest(e) {
+            e.preventDefault();
+            const studentClass = document.getElementById('adm-test-class').value;
+            const subject = document.getElementById('adm-test-subject').value;
+            const existingCount = monthlyTests.filter(t => t.studentClass === studentClass && t.subject === subject).length;
+
+            if (existingCount >= 7) {
+                showToast(`Maximum limit reached! Already 7 monthly tests published for ${studentClass} (${subject}).`);
+                return;
+            }
+
+            const newTest = {
+                id: `T-${Date.now()}`,
+                studentClass,
+                subject,
+                title: document.getElementById('adm-test-title').value.trim(),
+                questions: [
+                    {
+                        q: document.getElementById('adm-test-q1').value.trim(),
+                        options: [
+                            document.getElementById('adm-test-opt0').value.trim(),
+                            document.getElementById('adm-test-opt1').value.trim(),
+                            document.getElementById('adm-test-opt2').value.trim(),
+                            document.getElementById('adm-test-opt3').value.trim()
+                        ],
+                        ans: Number(document.getElementById('adm-test-ans').value)
+                    }
+                ]
+            };
+
+            monthlyTests.unshift(newTest);
+            saveState();
+            renderAdminTests();
+            e.target.reset();
+            showToast(`Monthly Test published for ${studentClass} — ${subject}!`);
+        }
+
+        function renderAdminTests() {
+            document.getElementById('adm-test-count').innerText = monthlyTests.length;
+            const list = document.getElementById('adm-tests-list');
+            list.innerHTML = monthlyTests.map(t => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[11px] font-bold">${t.studentClass}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[11px] font-bold">${t.subject}</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm mt-1">${t.title}</p>
+                    </div>
+                    <button onclick="deleteMonthlyTest('${t.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">
+                        Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteMonthlyTest(id) {
+            monthlyTests = monthlyTests.filter(t => t.id !== id);
+            saveState();
+            renderAdminTests();
+            showToast("Monthly test removed.");
+        }
+
+
+        // Main navigation: show the selected portal section and update navigation styles.
+        function switchMainTab(tab) {
+            const tabs = ['home', 'register', 'student', 'admin'];
+            if (!tabs.includes(tab)) return;
+
+            tabs.forEach(name => {
+                const section = document.getElementById(`tab-${name}`);
+                const button = document.getElementById(`nav-${name}`);
+                if (section) section.classList.toggle('hidden', name !== tab);
+                if (button) {
+                    button.className = name === tab
+                        ? 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow transition'
+                        : 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white transition';
+                }
+            });
+
+            if (tab === 'admin') {
+                renderAdminStudents();
+                renderAdminTests();
+            }
+            if (tab === 'register') {
+                applyCourseFeesToUI();
+                handleClassChange();
+            }
+        }
+
+        // Close a modal by its element ID.
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // Show only subjects allowed for the selected class/course.
+        function handleClassChange() {
+            const classSelect = document.getElementById('reg-class');
+            if (!classSelect) return;
+
+            const selectedClass = classSelect.value;
+            const classNumber = selectedClass.match(/Class\s+(\d+)/i);
+            const n = classNumber ? Number(classNumber[1]) : 0;
+            const isNursery = selectedClass === 'Nursery';
+            const isStandaloneComputer = selectedClass === 'Only Computer Course (6 Months)';
+
+            const eligibility = {
+                science: !isStandaloneComputer && n >= 1 && n <= 12,
+                english: !isStandaloneComputer && n >= 1 && n <= 12,
+                maths: !isStandaloneComputer && (isNursery || (n >= 1 && n <= 8)),
+                computer: !isStandaloneComputer && n >= 8 && n <= 12,
+                comp6m: !!selectedClass
+            };
+
+            const entries = [
+                ['science', 'subject-science-label', 'subject-science-checkbox'],
+                ['english', 'subject-english-label', 'subject-english-checkbox'],
+                ['maths', 'subject-maths-label', 'subject-maths-checkbox'],
+                ['computer', 'subject-computer-label', 'subject-computer-checkbox'],
+                ['comp6m', 'subject-comp6m-label', 'subject-comp6m-checkbox']
+            ];
+
+            entries.forEach(([key, labelId, checkboxId]) => {
+                const label = document.getElementById(labelId);
+                const checkbox = document.getElementById(checkboxId);
+                const visible = eligibility[key];
+                if (label) label.classList.toggle('hidden', !visible);
+                if (checkbox) {
+                    checkbox.disabled = !visible;
+                    if (!visible) checkbox.checked = false;
+                }
+            });
+
+            const hint = document.getElementById('class-eligibility-hint');
+            if (hint) {
+                hint.textContent = !selectedClass
+                    ? 'Select a class first to view eligible subjects'
+                    : isStandaloneComputer
+                        ? 'Only the 6-Month Special Computer Course is available'
+                        : 'Select any eligible subject(s); the 6-Month Computer Course is optional';
+            }
+
+            renderCustomSubjects();
+            const customChecks = document.querySelectorAll('#custom-subject-registration-list input[name="subjects"]');
+            customChecks.forEach(cb => { const label=cb.closest('label'); const visible=!!selectedClass && !isStandaloneComputer; if(label) label.classList.toggle('hidden', !visible); cb.disabled=!visible; if(!visible) cb.checked=false; });
+            updateFeeCalculation();
+        }
+
+
+        // Boot Portal safely after the document has loaded.
+       
+async function startPortalSafely() {
+    try {
+        initAppData();
+
+        // Show the available local/default teacher list immediately so the public
+        // Home Page is not left blank while Firebase is connecting.
+        renderTeachers();
+        renderCustomSubjects();
+
+        if (typeof window.firebaseLoadTeachers === 'function') {
+            const firebaseTeachers = await window.firebaseLoadTeachers();
+            if (Array.isArray(firebaseTeachers)) {
+                teachers = firebaseTeachers;
+                saveState();
+                renderTeachers();
+            }
+        } else {
+            console.warn('Firebase teacher loader is not available yet; showing local teacher data.');
+        }
+    } catch (error) {
+        console.error('Teacher data could not be loaded from Firebase. Showing local teacher data.', error);
+        renderTeachers();
+        renderCustomSubjects();
+    }
+}
+
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startPortalSafely, { once: true });
+        } else {
+            startPortalSafely();
+        }
+
+        Object.assign(window, {
+            addCustomSubject,
+            applyCourseFeesToUI,
+            deleteCustomSubject,
+            deleteTeacher,
+            editTeacher,
+            closeModal,
+            deleteMonthlyTest,
+            generateDynamicUPIQR,
+            goToStudentPortalFromModal,
+            handleAdminAddTest,
+            handleAdminLogin,
+            handleAdminLogout,
+            handleAdminResetFees,
+            handleAdminSaveFees,
+            handleClassChange,
+            handleRegistrationSubmit,
+            handleStudentLogin,
+            initAppData,
+            loadDemoStudent,
+            markStudentPaid,
+            openDocViewer,
+            openEditMarksModal,
+            openEditStudentFeeModal,
+            openQuizModal,
+            previewUploadedImage,
+            printOfficialDocument,
+            renderAdminStudents,
+            renderAdminTests,
+            renderCustomSubjects,
+            renderTeachers,
+            resetTeacherForm,
+            saveTeacherFromForm,
+            renderStudentComputerCertificate,
+            renderStudentMonthlyTests,
+            renderStudentScoreCard,
+            saveIndividualStudentFee,
+            saveState,
+            saveStudentMarks,
+            setPaymentMode,
+            startPortalSafely,
+            submitQuizAttempt,
+            switchAdminSubTab,
+            switchMainTab,
+            switchStudentSubTab,
+            toggleComputerCourseStatus,
+            toggleOneYearStatus,
+            updateFeeCalculation
+        });
+    </script>
+
+    <!-- Firebase SDK: App + Authentication + Analytics -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+       import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+        import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkZhNM-ue98MJTl3OznWuQ-m36mgFwKJ0",
+            authDomain: "mahavir-shikhshan-shanshtan.firebaseapp.com",
+            projectId: "mahavir-shikhshan-shanshtan",
+            storageBucket: "mahavir-shikhshan-shanshtan.firebasestorage.app",
+            messagingSenderId: "215901273740",
+            appId: "1:215901273740:web:f48aefdb8a954876e885a9",
+            measurementId: "G-S43TMW8MV8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        window.firebaseApp = app;
+        window.firebaseAuth = auth;
+       // Save teachers to Firestore
+window.firebaseSaveTeachers = async (teacherList) => {
+    const user = auth.currentUser;
+
+    if (!user || user.uid !== "3QYvuHXWplbUie9AOkSfr0wznPo1") {
+        throw new Error("Only admin can save teachers.");
+    }
+
+    await setDoc(doc(db, "siteData", "teachers"), {
+        items: teacherList
+    });
+};
+
+// Load teachers from Firestore
+window.firebaseLoadTeachers = async () => {
+    const snapshot = await getDoc(doc(db, "siteData", "teachers"));
+
+    return snapshot.exists() ? snapshot.data().items : null;
+}; 
+        // Admin credentials are verified by Firebase Authentication, never hard-coded in this HTML.
+        window.firebaseAdminSignIn = (email, password) => signInWithEmailAndPassword(auth, email, password);
+        window.firebaseAdminSignOut = () => signOut(auth);
+
+        isSupported().then((supported) => {
+            if (supported) {
+                window.firebaseAnalytics = getAnalytics(app);
+                console.log("Firebase Analytics initialized.");
+            }
+        }).catch((error) => {
+            console.warn("Firebase Analytics unavailable:", error);
+        });
+
+        console.log("Firebase initialized successfully.");
+    </script>
+
+</body>
+</html>
